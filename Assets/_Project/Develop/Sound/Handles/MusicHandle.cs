@@ -9,9 +9,9 @@ namespace _Project.Develop.Sound.Handles
     {
         // ===== FIELDS =====
 
-        private EventInstance _mainTheme;
+        private EventInstance _mainTheme; // ссылки на звуковые события FMOD. 
         private EventInstance _bgMusic;
-        private EventInstance _currentTrack;
+        private EventInstance _currentTrack; // ссылка на то что играет сейчас. 
 
 
         // ===== INIT / DISPOSE =====
@@ -69,23 +69,7 @@ namespace _Project.Develop.Sound.Handles
                 _currentTrack.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             }
         }
-
-        public void PauseMusic()
-        {
-            if (_currentTrack.isValid())
-            {
-                _currentTrack.setPaused(true);
-            }
-        }
-
-        public void ResumeMusic()
-        {
-            if (_currentTrack.isValid())
-            {
-                _currentTrack.setPaused(false);
-            }
-        }
-
+        
         private void SwitchTo(EventInstance newTrack)
         {
             if (_currentTrack.isValid())

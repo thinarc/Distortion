@@ -126,7 +126,7 @@ namespace _Project.Develop.Sound
         }
 
 
-        // ===== SCENE LIFECYCLE (занавес вниз / занавес вверх) =====
+        // ===== SCENE LIFECYCLE  =====
 
         private void OnSceneReset()
         {

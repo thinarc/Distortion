@@ -231,6 +231,7 @@ namespace _Project.Develop.Editing.Photo
             }
             
             _isRotating = true;
+            G.Get<SoundController>().ActionHandle.PlayPhoto();
             _rotated = !_rotated;
             
             var midEuler = new Vector3(transform.localEulerAngles.x, 90f, transform.localEulerAngles.z);
