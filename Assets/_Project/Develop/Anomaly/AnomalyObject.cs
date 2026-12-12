@@ -182,7 +182,7 @@ namespace _Project.Develop.Anomaly
             if (soundRule.streetState != StreetState.None)
                 G.Get<SoundController>().AmbientHandle.SetStreetState(soundRule.streetState, active: false);
             
-            StopSound();
+            StopSound(soundRule.playOnLook, soundRule.requiresCurtainOpen);
         }
 
         public async UniTaskVoid DeactivateSource()

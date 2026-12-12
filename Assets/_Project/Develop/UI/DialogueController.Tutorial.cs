@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 using _Project.Develop.UI.Curtain;
 using _Project.Develop.UI.Menus;
 
@@ -30,6 +32,13 @@ namespace _Project.Develop.UI
         private bool _reachedEditing;
 
         public bool TutorialDialogueCompleted { get; private set; }
+
+        public static bool TutorialInProgress => G.Has<DialogueController>() &&
+            G.Get<DialogueController>()._tutorialDialogueEnabled &&
+            !G.Get<DialogueController>().TutorialDialogueCompleted && TutorialSettings.ShouldShow;
+
+        private float _editingHintTime;
+        private bool IsEditingHint => IsActive && _activeTutorialLocation == "Editing";
 
         public bool CanNavigateTo(string location)
         {
@@ -96,11 +105,29 @@ namespace _Project.Develop.UI
                     break;
             }
 
-            if (IsActive || !_locationVisible || _paused || _effect) return;
+            if (!_locationVisible || _paused || _effect) return;
+            if (_tutorialLocation == "Editing")
+            {
+                var mouse = Mouse.current;
+                if (mouse != null && mouse.leftButton.isPressed)
+                {
+                    if (IsEditingHint && mouse.delta.ReadValue().sqrMagnitude > 0f) Close();
+                    return;
+                }
+
+                if (IsEditingHint && _prepareLine == null && !_writer.IsWriting)
+                {
+                    _editingHintTime += Time.deltaTime;
+                    if (_editingHintTime >= 4f) Close();
+                }
+            }
+
+            if (IsActive) return;
             var index = _tutorialCues.FindIndex(cue => cue.Location == _tutorialLocation);
             if (index < 0) return;
             var cue = _tutorialCues[index];
             _tutorialCues.RemoveAt(index);
+            _editingHintTime = 0f;
             Show(cue.Lines);
             _activeTutorialLocation = cue.Location;
             _activeCueCompletesTutorial = cue.CompletesTutorial;
@@ -154,7 +181,7 @@ namespace _Project.Develop.UI
         }
 
         private void OnPhotoCleaned() => QueueEditingDialogue(1, 7);
-        private void OnPhotoFlipped() => QueueEditingDialogue(2, 9, 10);
+        private void OnPhotoFlipped() => QueueEditingDialogue(2, 9);
         public void ShowChecklistDialogue() => QueueEditingDialogue(3, 8);
 
         private void OnPhotoCompleted()

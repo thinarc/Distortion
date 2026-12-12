@@ -72,7 +72,7 @@ namespace _Project.Develop.EntryPoints
             
             await mainMenu.ShowMenu();
             
-            _anxietyController = new AnxietyController();
+            _anxietyController = new AnxietyController(stats);
             _anxietyController.Init();
             G.Register(_anxietyController);
             
@@ -94,7 +94,7 @@ namespace _Project.Develop.EntryPoints
             endingMenu.Init2(switchModel);
 
             var editController = new EditController(editView);
-            editView.Init();
+            editView.Init(stats);
             G.Register(editController);
             editController.Init(sprayTool);
 

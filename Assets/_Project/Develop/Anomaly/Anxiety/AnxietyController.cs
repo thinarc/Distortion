@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Project.Develop.UI;
 using _Project.Develop.UI.HUD;
 using PrimeTween;
 using UnityEngine;
@@ -12,7 +13,10 @@ namespace _Project.Develop.Anomaly.Anxiety
         private readonly List<AnxietyModifier> _anxietyModifiers = new();
         private readonly List<AnxietySource> _anxietySources = new();
 
+        private readonly UIStats _stats;
         private UIBar _bar;
+
+        public AnxietyController(UIStats stats) => _stats = stats;
 
         private bool _barWarned;
         private bool _resetting;
@@ -28,9 +32,15 @@ namespace _Project.Develop.Anomaly.Anxiety
         
         public void Tick()
         {
-            if (_resetting || _anxietySources.Count == 0) return;
+            if (_resetting || _anxietySources.Count == 0 || DialogueController.TutorialInProgress) return;
             
-            var value = _anxietySources.Sum(source => source.EvaluateAnxiety);
+            // Scale pressure before adding relief from rest, pills and the window.
+            var value = 0f;
+            foreach (var source in _anxietySources)
+            {
+                var rate = source.EvaluateAnxiety;
+                value += rate > 0f ? rate * _stats.AnxietyMultiplier : rate;
+            }
             value = _anxietyModifiers.Aggregate(value, (current, modifier) => modifier.Modify(current));
 
             _bar ??= G.Get<UIBar>();

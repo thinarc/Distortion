@@ -14,7 +14,18 @@ namespace _Project.Develop.UI.HUD
         private int _completedPhotos;
         private int _targetPhotos;
 
-        private int _completedNights;
+        private static readonly (int Photos, float Anxiety)[] Nights =
+        {
+            (3, 0.30f),
+            (4, 0.40f),
+            (5, 0.50f),
+            (7, 0.60f)
+        };
+
+        private int _night;
+        public float AnxietyMultiplier => Nights[_night].Anxiety;
+        public int ArchivedPhotos { get; private set; }
+        private bool FinalNight => _night == Nights.Length - 1;
 
         private bool _training;
         private bool _transitioning;
@@ -25,7 +36,7 @@ namespace _Project.Develop.UI.HUD
         {
             OnSceneReset();
             
-            G.Get<EventBus>().ChecklistDown += UpdateCounter;
+            G.Get<EventBus>().PhotoProcessed += UpdateCounter;
             G.Get<EventBus>().SceneReset += OnSceneReset;
             G.Get<EventBus>().PreSceneReset += OnPreReset;
             G.Get<EventBus>().RunReset += OnRunReset;
@@ -35,7 +46,19 @@ namespace _Project.Develop.UI.HUD
         private void OnSceneReset()
         {
             _completedPhotos = 0;
-            _targetPhotos = 3;
+            _night = Mathf.Clamp(PlayerPrefs.GetInt("completed-nights", -1) + 1, 0, Nights.Length - 1);
+            // Older saves recorded the night but not the individual checklist rows.
+            var previousPhotos = 0;
+            for (var i = 0; i < _night; i++) previousPhotos += Nights[i].Photos;
+            ArchivedPhotos = PlayerPrefs.GetInt("archived-photos", (1 << previousPhotos) - 1);
+            _targetPhotos = Nights[_night].Photos;
+            // A previous build could already have archived 13 photos before the last night.
+            if (FinalNight)
+            {
+                var archived = 0;
+                for (var mask = ArchivedPhotos; mask != 0; mask &= mask - 1) archived++;
+                _targetPhotos -= archived - previousPhotos;
+            }
 
             Timer = 0f;
             _nextUpdateTime = 0f;
@@ -43,15 +66,11 @@ namespace _Project.Develop.UI.HUD
             
             UpdateTimer(23, 0);
             counterText.text = $"{_completedPhotos}/{_targetPhotos}";
-            
-            // _training = true;
-            
-            _completedNights = PlayerPrefs.GetInt("completed-nights", -1);
         }
 
         private void Update()
         {
-            if (_transitioning) return;
+            if (_transitioning || DialogueController.TutorialInProgress) return;
             Timer += Time.deltaTime;
             
             if (_training)
@@ -100,18 +119,27 @@ namespace _Project.Develop.UI.HUD
             timerText.text = $"{hours}:{minutes:00}";
         }
 
-        private void UpdateCounter()
+        private void UpdateCounter(int number)
         {
-            if (_transitioning) return;
+            if (_transitioning || number < 1 || number > 19) return;
+            var bit = 1 << (number - 1);
+            if ((ArchivedPhotos & bit) != 0) return;
+            ArchivedPhotos |= bit;
             counterText.text = ++_completedPhotos + $"/{_targetPhotos}";
 
             if (_completedPhotos >= _targetPhotos)
             {
                 _transitioning = true;
-                PlayerPrefs.SetInt("completed-nights", ++_completedNights);
+                if (FinalNight)
+                {
+                    G.Get<EventBus>().GoodEnd?.Invoke();
+                    return;
+                }
+
+                PlayerPrefs.SetInt("completed-nights", _night);
+                PlayerPrefs.SetInt("archived-photos", ArchivedPhotos);
                 PlayerPrefs.Save();
-                if (_completedNights >= 3) G.Get<EventBus>().GoodEnd?.Invoke();
-                else G.Get<EventBus>().PassNight?.Invoke(_completedNights);
+                G.Get<EventBus>().PassNight?.Invoke(_night);
             }
         }
 
@@ -122,13 +150,14 @@ namespace _Project.Develop.UI.HUD
         {
             PlayerPrefs.DeleteKey("completed-nights");
             PlayerPrefs.DeleteKey("started-game");
+            PlayerPrefs.DeleteKey("archived-photos");
             PlayerPrefs.Save();
-            _completedNights = -1;
+            OnSceneReset();
         }
 
         private void OnDestroy()
         {
-            G.Get<EventBus>().ChecklistDown -= UpdateCounter;
+            G.Get<EventBus>().PhotoProcessed -= UpdateCounter;
             G.Get<EventBus>().SceneReset -= OnSceneReset;
             G.Get<EventBus>().PreSceneReset -= OnPreReset;
             G.Get<EventBus>().RunReset -= OnRunReset;

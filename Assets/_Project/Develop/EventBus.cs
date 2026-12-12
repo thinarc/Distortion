@@ -25,6 +25,7 @@ namespace _Project.Develop
         public Action EndEditing;
 
         public Action ChecklistDown;
+        public Action<int> PhotoProcessed;
 
         public Action Pause;
         public Action Resume;

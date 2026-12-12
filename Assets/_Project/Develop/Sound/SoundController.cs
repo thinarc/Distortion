@@ -175,6 +175,7 @@ namespace _Project.Develop.Sound
             while (true)
             {
                 ActionHandle.Tick();
+                AnomalyHandle.Tick();
                 await UniTask.Yield();
             }
         }

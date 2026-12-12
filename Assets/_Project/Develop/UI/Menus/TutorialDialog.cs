@@ -72,7 +72,7 @@ namespace _Project.Develop.UI.Menus
             while (visibleCharacters < characterCount)
             {
                 _text.maxVisibleCharacters = ++visibleCharacters;
-                await UniTask.Delay(System.TimeSpan.FromSeconds(characterDelay));
+                await UniTask.Delay(System.TimeSpan.FromSeconds(characterDelay * 0.5f));
                 if (this == null || revision != _revision) return;
             }
             _text.maxVisibleCharacters = int.MaxValue;

@@ -19,19 +19,15 @@ namespace _Project.Develop.UI
         {
             1 => "Вот чёрт. Мне нужно срочно собрать фотоархив семьи Куркиных до утра, в редакции уже ругаются...",
             2 => "Лампочка перегорела. Ну конечно. Самое время. Ладно, уличный фонарь, сегодня ты спасёшь меня от увольнения.",
-            3 => "Пока я работаю, " + Important + "следует держать окно открытым." + End + " Ужасные обстоятельства.",
-            4 => "Мне следует " + Important + "иногда отвлекаться от работы и проверять окно." + End + " Если увижу " +
-                 Important + "что-то странное," + End + " тут же " + Important + "закрою штору" + End + " на пару секунд.",
+            3 => "Пока я работаю, следует держать " + Important + "окно открытым" + End + ". Ужасные обстоятельства.",
+            4 => "Мне следует иногда отвлекаться от работы и " + Important + "проверять окно" + End + ". Если увижу что-то странное, тут же " + Important + "закрою штору" + End + " на пару секунд.",
             5 => "Ну, пора за работу! Нужно закончить до 6 утра.",
-            6 => "Всё просто. Мне нужно пройтись по фото " + Important + "щёткой, потом клячкой, а затем нанести защитный слой." + End,
-            7 => "Отлично. Теперь надо " + Important + "перевернуть фото" + End + " и " + Important + "сверить дату" + End +
-                 " с моим списком из редакции. Она должна совпадать.",
-            8 => "Фото уже в архиве. " + Important + "Зачеркну нужный пункт," + End + " чтобы не запутаться.",
-            9 => "Сверю дату с моим списком. Если всё совпало, можно " + Important + "положить фото в архив." + End,
-            10 => "Если дата не совпадает, я " + Important + "уберу фото в ящик." + End + " Наверное, попало случайно.",
+            6 => "Сначала " + Important + "щётка" + End + ", потом " + Important + "клячка" + End + " и " + Important + "защитный слой" + End + ".",
+            7 => "Переверну фото и " + Important + "сверю дату" + End + " со списком.",
+            8 => Important + "Зачеркну" + End + " нужную строку в списке.",
+            9 => "Дата совпала? Фото в " + Important + "архив" + End + ". Нет — в " + Important + "ящик" + End + ".",
             11 => "Моя комната пугает меня. Она похожа на гроб.",
-            12 => "И меня беспокоит постоянное дурное предчувствие... Всё-таки следует иногда " + Important +
-                  "отвлекаться от работы и смотреть в окно." + End + " Мало ли что.",
+            12 => "И меня беспокоит постоянное дурное предчувствие... Всё-таки следует иногда отвлекаться от работы и " + Important + "смотреть в окно" + End + ". Мало ли что.",
             13 => "Ну, за работу! Нужно успеть выполнить норму до 6 утра и не сойти с ума без света. Делов-то...",
             _ => throw new System.ArgumentOutOfRangeException(nameof(number))
         };
@@ -40,18 +36,15 @@ namespace _Project.Develop.UI
         {
             1 => "Damn. I need to put together the Kurkin family photo archive by morning. The editors are already complaining...",
             2 => "The bulb has burned out. Of course. Perfect timing. All right, streetlight, tonight you're saving my job.",
-            3 => "While I'm working, " + Important + "I need to keep the window open." + End + " What awful circumstances.",
-            4 => "I should " + Important + "take breaks from work and check the window." + End + " If I see " + Important +
-                 "anything strange," + End + " I'll " + Important + "close the curtains" + End + " for a couple of seconds.",
+            3 => "While I'm working, I need to " + Important + "keep the window open" + End + ". What awful circumstances.",
+            4 => "I should take breaks from work and " + Important + "check the window" + End + ". If I see anything strange, I'll " + Important + "close the curtains" + End + " for a couple of seconds.",
             5 => "Well, time to get to work! I need to finish by 6 a.m.",
-            6 => "It's simple. I need to clean the photo with " + Important + "the brush, then the kneaded eraser, and finally apply a protective coat." + End,
-            7 => "Great. Now I need to " + Important + "turn the photo over" + End + " and " + Important + "check the date" + End +
-                 " against the list from the editors. It has to match.",
-            8 => "The photo is in the archive. I'll " + Important + "cross out the right entry" + End + " so I don't get confused.",
-            9 => "I'll check the date against my list. If it matches, I can " + Important + "add the photo to the archive." + End,
-            10 => "If the date doesn't match, I'll " + Important + "put the photo in the drawer." + End + " It probably got mixed in by accident.",
+            6 => Important + "Brush" + End + " first, then the " + Important + "kneaded eraser" + End + " and a " + Important + "protective coat" + End + ".",
+            7 => "I'll flip the photo and " + Important + "check the date" + End + " against the list.",
+            8 => "I'll " + Important + "cross off" + End + " the matching entry.",
+            9 => "Date matches? " + Important + "Archive" + End + " the photo. Otherwise, put it in the " + Important + "drawer" + End + ".",
             11 => "My room scares me. It looks like a coffin.",
-            12 => "And I can't shake this feeling of dread... I really should " + Important + "take breaks from work and look out the window." + End + " Just in case.",
+            12 => "And I can't shake this feeling of dread... I really should take breaks from work and " + Important + "look out the window" + End + ". Just in case.",
             13 => "Right, back to work! I need to finish my quota by 6 a.m. without losing my mind in the dark. Easy enough...",
             _ => throw new System.ArgumentOutOfRangeException(nameof(number))
         };

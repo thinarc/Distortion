@@ -49,9 +49,8 @@ namespace _Project.Develop.UI
             _button.onClick.AddListener(Advance);
             _text = GetComponentInChildren<TMP_Text>(true);
             _writer = _text.GetComponent<TMPWriter>();
-            // Match the phone dialogue in the Average ending.
-            _writer.DefaultDelays.SetDelay(0.06f);
-            _writer.DefaultDelays.SetPunctuationDelay(2.4f, TMPWriter.DelayType.Percentage);
+            _writer.DefaultDelays.SetDelay(0.025f);
+            _writer.DefaultDelays.SetPunctuationDelay(1.6f, TMPWriter.DelayType.Percentage);
             _writer.WriteOnStart = false;
             _writer.WriteOnNewText = false;
             _writer.StopWriter();
@@ -100,7 +99,12 @@ namespace _Project.Develop.UI
         private IEnumerator PrepareLine()
         {
             _text.maxVisibleCharacters = 0;
-            _text.text = _lines[_index];
+            var line = _lines[_index];
+            // Reserve a second line only when the text fits on one line.
+            var width = _text.rectTransform.rect.width - _text.margin.x - _text.margin.z;
+            var singleHeight = _text.GetPreferredValues(line, Mathf.Infinity, Mathf.Infinity).y;
+            var wrappedHeight = _text.GetPreferredValues(line, width, Mathf.Infinity).y;
+            _text.text = wrappedHeight <= singleHeight ? line + "\n\u200B" : line;
             // TMPWriter needs to process the new text before restarting.
             yield return null;
             _text.maxVisibleCharacters = int.MaxValue;
@@ -131,6 +135,7 @@ namespace _Project.Develop.UI
 
         public void Close()
         {
+            var duration = IsEditingHint ? 0.15f : disappearDuration;
             _activeCueCompletesTutorial = false;
             _activeTutorialLastLine = 0;
             if (_prepareLine != null) StopCoroutine(_prepareLine);
@@ -138,7 +143,7 @@ namespace _Project.Develop.UI
             _lines = null;
             _resumeWriting = false;
             _writer.StopWriter();
-            UpdateVisibility(disappearDuration, Ease.InOutSine);
+            UpdateVisibility(duration, Ease.InOutSine);
         }
 
         public void SetLocationVisible(bool visible, float duration, Ease ease, string location = null)
@@ -183,8 +188,8 @@ namespace _Project.Develop.UI
                     ease, useUnscaledTime: true)
                 .OnComplete(() =>
                 {
-                    _group.interactable = CanShow;
-                    _group.blocksRaycasts = CanShow;
+                    _group.interactable = CanShow && !IsEditingHint;
+                    _group.blocksRaycasts = _group.interactable;
                 });
         }
 

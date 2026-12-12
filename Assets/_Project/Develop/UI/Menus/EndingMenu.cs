@@ -93,6 +93,8 @@ namespace _Project.Develop.UI.Menus
             _ = Tween.Alpha(blackScreen, endValue: 1f, duration: 0.4f);
             blackScreen.raycastTarget = true;
             
+            var index = nightsCounter.text.LastIndexOf(' ');
+            nightsCounter.text = $"{nightsCounter.text[..index]} {completedNights}";
             await Tween.Alpha(nightsCounter, endValue: 1f, duration: 0.2f, startDelay: 0.2f);
 
             await UniTask.Delay(240);
@@ -100,7 +102,6 @@ namespace _Project.Develop.UI.Menus
             
             await UniTask.Delay(500);
 
-            var index = nightsCounter.text.LastIndexOf(' ');
             nightsCounter.text = $"{nightsCounter.text[..index]} {completedNights + 1}";
             
             await UniTask.Delay(700);

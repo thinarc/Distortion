@@ -59,6 +59,13 @@ namespace _Project.Develop.Editing.Photo
             foreach (var row in _strings) row.raycastTarget = false;
         }
 
+        public void RestoreArchived(int mask)
+        {
+            for (var i = 0; i < _strikesContained.Length; i++)
+                _strikesContained[i] = (mask >> i) & 1;
+            ResetChecklist(false);
+        }
+
         public void ResetChecklist(bool fullReset)
         {
             if (fullReset)
@@ -88,6 +95,7 @@ namespace _Project.Develop.Editing.Photo
             
             _strikes = strikesContainer.GetComponentsInChildren<Image>();
             foreach (var strike in _strikes) strike.raycastTarget = false;
+            ResetChecklist(false);
             
             _effects = GetComponent<UIEffects>();
             _toolTrigger = GetComponent<CursorToolTrigger>();

@@ -12,7 +12,7 @@ namespace _Project.Develop.Sound.Handles
         
         private bool _playerOnStreet;
 
-        // Инстансы только для зацикленных (Loop) эвентов — one-shot звуки инстансов не требуют
+        // Reusable loop instances.
         private EventInstance _mumbling;
         private EventInstance _footsteps;
         private EventInstance _gravestone;
@@ -35,6 +35,7 @@ namespace _Project.Develop.Sound.Handles
         // Обязательный метод для очистки памяти FMOD (вызывается один раз при закрытии приложения)
         public void Dispose()
         {
+            StopAll();
             if (_mumbling.isValid())
             {
                 _mumbling.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -64,127 +65,79 @@ namespace _Project.Develop.Sound.Handles
         // Используются из AnomalyObject через enum AnomalySound — единая точка входа,
         // чтобы вызывающий код не знал, какой конкретно метод дёргать
         
+        private const float GapSeconds = 1f;
+        private readonly List<AnomalySound> _pending = new();
+        private EventInstance _current;
+        private AnomalySound _playing;
+        private float _nextStart;
+
         public void Play(AnomalySound sound)
         {
-            Debug.Log($"[AnomalyHandle] Play called with: {sound}");
+            if (sound == AnomalySound.None || sound == _playing || _pending.Contains(sound)) return;
+            _pending.Add(sound);
+            Tick();
+        }
 
+        public void Tick()
+        {
+            if (_playing != AnomalySound.None)
+            {
+                if (_current.isValid() && _current.getPlaybackState(out var state) == FMOD.RESULT.OK &&
+                    state != PLAYBACK_STATE.STOPPED) return;
+
+                _playing = AnomalySound.None;
+                _nextStart = Time.unscaledTime + GapSeconds;
+            }
+
+            if (_pending.Count == 0 || Time.unscaledTime < _nextStart) return;
+
+            var sound = _pending[0];
+            _pending.RemoveAt(0);
+            bool oneShot = false;
             switch (sound)
             {
                 case AnomalySound.Mumbling:
-                    Mumbling();
+                    _current = _mumbling;
                     break;
                 case AnomalySound.Footsteps:
-                    Footsteps();
+                    _current = _footsteps;
                     break;
                 case AnomalySound.Gravestone:
-                    Gravestone();
+                    ApplyStreetMuffle();
+                    _current = _gravestone;
                     break;
-                case AnomalySound.DerBote1:
-                    DerBote1();
-                    break;
-                case AnomalySound.Nerve:
-                    Nerve();
-                    break;
-                case AnomalySound.Clear:
-                    Clear();
-                    break;
-                case AnomalySound.Door:
-                    Door();
-                    break;
-                case AnomalySound.Laugh:
-                    Laugh();
-                    break;
-                case AnomalySound.Flowers:
-                    Flowers();
-                    break;
-                case AnomalySound.BadToy:
-                    BadToy();
-                    break;
-                case AnomalySound.Toy:
-                    Toy();
-                    break;
-                case AnomalySound.None:
+                default:
+                    var name = sound == AnomalySound.Laugh ? "Sinister" : sound.ToString();
+                    _current = RuntimeManager.CreateInstance($"event:/Anomaly/OneShot/{name}");
+                    oneShot = true;
                     break;
             }
+
+            if (!_current.isValid()) return;
+            if (_current.start() == FMOD.RESULT.OK) _playing = sound;
+            if (oneShot) _current.release();
         }
-        
         public void Stop(AnomalySound sound)
         {
-            switch (sound)
-            {
-                case AnomalySound.Mumbling:
-                    StopMumbling();
-                    break;
-                case AnomalySound.Footsteps:
-                    GoOut();
-                    break;
-                case AnomalySound.Gravestone:
-                    DigUp();
-                    break;
-            }
+            _pending.Remove(sound);
+            if (_playing != sound || !_current.isValid()) return;
+
+            if (sound == AnomalySound.Mumbling || sound == AnomalySound.Footsteps ||
+                sound == AnomalySound.Gravestone)
+                _current.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
 
-        // Экстренная остановка всех лупов разом — например, на SceneReset
         public void StopAll()
         {
-            if (_mumbling.isValid()) _mumbling.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            if (_footsteps.isValid()) _footsteps.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            if (_gravestone.isValid()) _gravestone.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _pending.Clear();
+            if (_playing != AnomalySound.None && _current.isValid())
+                _current.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            _playing = AnomalySound.None;
+            _nextStart = 0f;
         }
 
-        
-        // ===== LOOP SOUNDS (individual control) =====
-        
-        public void Mumbling()
-        {
-            if (_mumbling.isValid())
-                _mumbling.start();
-        }
-
-        public void StopMumbling()
-        {
-            if (_mumbling.isValid())
-                _mumbling.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-
-        public void Footsteps()
-        {
-            if (_footsteps.isValid())
-                _footsteps.start();
-        }
-
-        public void GoOut()
-        {
-            if (_footsteps.isValid())
-                _footsteps.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-
-        public void Gravestone()
-        {
-            if (!_gravestone.isValid()) return;
-            ApplyStreetMuffle();
-            _gravestone.start();
-        }
-
-        public void DigUp()
-        {
-            if (_gravestone.isValid())
-                _gravestone.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-
-        
-        // ===== ONE-SHOT SOUNDS =====
-        
-        public void DerBote1() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/DerBote1");
-        public void Nerve() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Nerve");
-        public void Clear() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Clear");
-        public void Door() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Door");
-        public void Laugh() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Sinister");
-        public void Flowers() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Flowers");
-        public void BadToy() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/BadToy");
-        public void Toy() => RuntimeManager.PlayOneShot("event:/Anomaly/OneShot/Toy");
-
-        
+        public void DerBote1() => Play(AnomalySound.DerBote1);
+        public void Clear() => Play(AnomalySound.Clear);
         // ===== STREET MUFFLE =====
         // Приглушение уличных лупов, когда игрок физически не на улице
         

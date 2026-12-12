@@ -3,6 +3,7 @@ using _Project.Develop.Anomaly;
 using _Project.Develop.Editing.Photo;
 using _Project.Develop.Switch.Scenes;
 using _Project.Develop.UI.Menus;
+using _Project.Develop.UI.HUD;
 using UnityEngine;
 using PrimeTween;
 using UnityEngine.Events;
@@ -56,7 +57,12 @@ namespace _Project.Develop.Editing
         private RectTransform _dirt;
         private RectTransform _shine;
 
-        public void CompletePhoto() => _currentPhoto = null;
+        public void CompletePhoto()
+        {
+            var number = _currentPhoto.Number;
+            _currentPhoto = null;
+            G.Get<EventBus>().PhotoProcessed?.Invoke(number);
+        }
 
         public void StopEditing()
         {
@@ -94,12 +100,15 @@ namespace _Project.Develop.Editing
             checklist.ResetChecklist(fullReset);
         }
 
-        public void Init()
+        public void Init(UIStats stats)
         {
             checklistTip.Hide(immediate: true);
             photoTip.Hide(immediate: true);
             _allPhotos = correctRect.GetComponentsInChildren<EditingPhoto>(true);
-            _correctPhotos.AddRange(_allPhotos);
+            foreach (var photo in _allPhotos)
+                if ((stats.ArchivedPhotos & (1 << (photo.Number - 1))) == 0)
+                    _correctPhotos.Add(photo);
+            checklist.RestoreArchived(stats.ArchivedPhotos);
             foreach (var photo in GetComponentsInChildren<EditingPhoto>(true)) photo.CaptureInitialState();
             _buttonsGroup = buttons[0].GetComponentInParent<CanvasGroup>(true);
         }
