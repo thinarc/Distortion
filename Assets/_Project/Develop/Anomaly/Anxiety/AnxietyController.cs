@@ -20,6 +20,7 @@ namespace _Project.Develop.Anomaly.Anxiety
 
         private bool _barWarned;
         private bool _resetting;
+        private float _tutorialReturnRate;
         
         private int _currentLevel = 1;
 
@@ -30,12 +31,24 @@ namespace _Project.Develop.Anomaly.Anxiety
             G.Get<EventBus>().SceneReady += Resume;
         }
         
+        public void BeginTutorialReturn(float rate)
+        {
+            if (_resetting) return;
+            _tutorialReturnRate = rate;
+            _bar ??= G.Get<UIBar>();
+            _bar.SetValue(0.19f);
+            UpdateLevel();
+        }
+
+        public void EndTutorialReturn() => _tutorialReturnRate = 0f;
+
         public void Tick()
         {
-            if (_resetting || _anxietySources.Count == 0 || DialogueController.TutorialInProgress) return;
+            if (_resetting) return;
+            if (_tutorialReturnRate == 0f && (_anxietySources.Count == 0 || DialogueController.TutorialInProgress)) return;
             
             // Scale pressure before adding relief from rest, pills and the window.
-            var value = 0f;
+            var value = _tutorialReturnRate * _stats.AnxietyMultiplier;
             foreach (var source in _anxietySources)
             {
                 var rate = source.EvaluateAnxiety;
@@ -45,7 +58,11 @@ namespace _Project.Develop.Anomaly.Anxiety
 
             _bar ??= G.Get<UIBar>();
             _bar.AddValue(value * Time.deltaTime);
-            
+            UpdateLevel();
+        }
+
+        private void UpdateLevel()
+        {
             var newLevel = ResolveLevel(_bar.Value);
             
             if (newLevel == _currentLevel)
@@ -67,6 +84,7 @@ namespace _Project.Develop.Anomaly.Anxiety
 
         private void OnSceneReset()
         {
+            EndTutorialReturn();
             _bar ??= G.Get<UIBar>();
             _bar.AddValue(-1000f);
             _currentLevel = 1;

@@ -4,7 +4,6 @@ using _Project.Develop.Editing;
 using _Project.Develop.Sound;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
-using Sirenix.Utilities;
 using UnityEngine;
 
 namespace _Project.Develop.Switch.Scenes
@@ -12,6 +11,7 @@ namespace _Project.Develop.Switch.Scenes
     public class EditingLocation : BaseLocation
     {
         [SerializeField, Space(5)] private float negativeAnxiety = 1f;
+        public float AnxietyRate => negativeAnxiety;
         
         private AnxietySource _locationSource;
 
@@ -31,12 +31,9 @@ namespace _Project.Develop.Switch.Scenes
             G.Get<SoundController>().MusicHandle.SetRadioPosition(new Vector3(0f, 0f, -9.7f));
         }
         
-        protected override void ActivateSources() => CurrentAnomalies.ForEach(ano =>
-        {
-            if (ano.applyType != ApplyType.Mouse) return;
-            ano.ActivateSourceVoid();
-            ano.PlaySound(look: true);
-        });
+        // Mouse effects run from application to removal, across location changes.
+        protected override void ActivateSources() { }
+        protected override void DeactivateSources() { }
 
         public override async UniTask Hide(float duration, Ease ease)
         {
@@ -44,13 +41,6 @@ namespace _Project.Develop.Switch.Scenes
             await base.Hide(duration, ease);
         }
         
-        protected override void DeactivateSources() => CurrentAnomalies.ForEach(ano =>
-        {
-            if (ano.applyType != ApplyType.Mouse) return;
-            ano.DeactivateSource().Forget();
-            ano.StopSound(look: true);
-        });
-
         protected override void OnApply(AnomalyObject ano)
         {
             if (ano.applyType == ApplyType.Command)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _Project.Develop.Anomaly.Anxiety;
 using _Project.Develop.Configs;
 using _Project.Develop.Input;
 using _Project.Develop.Switch.Scenes;
@@ -106,11 +107,16 @@ namespace _Project.Develop.Switch
             
             if (current != null)
             {
+                if (current.Config.key == "Workplace")
+                    G.Get<AnxietyController>().EndTutorialReturn();
                 G.Get<DialogueController>().SetLocationVisible(false, current.TransitionTime, current.TransitionEase);
                 if (current.Config.key != "Editing") G.Get<UIBar>().Hide(current.TransitionTime, current.TransitionEase);
                 
                 current.UpdateLight(initial: false).Forget();
                 await current.Hide(current.TransitionTime, current.TransitionEase);
+                if (current is EditingLocation editing && target.Config.key == "Workplace" &&
+                    DialogueController.TutorialInProgress)
+                    G.Get<AnxietyController>().BeginTutorialReturn(editing.AnxietyRate);
             }
 
             target.UpdateLight(initial: target.Config.key == "Window" || G.Get<UICurtain>().BothOpen).Forget();

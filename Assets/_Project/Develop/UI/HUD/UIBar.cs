@@ -76,7 +76,7 @@ namespace _Project.Develop.UI.HUD
             SetValue(_slider.value + value / 1000);
         }
 
-        private void SetValue(float value)
+        internal void SetValue(float value)
         {
             value = Mathf.Clamp01(value);
             

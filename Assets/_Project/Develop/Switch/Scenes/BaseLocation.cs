@@ -37,7 +37,7 @@ namespace _Project.Develop.Switch.Scenes
         private float _initialLight;
         private bool _lightUpdateToInitial;
 
-        private bool _showed;
+        private bool _shown;
         
         public virtual void Init()
         {
@@ -55,6 +55,7 @@ namespace _Project.Develop.Switch.Scenes
             await Tween.Alpha(_group, endValue: 1f, duration: transitionTime, ease: transitionEase);
             _group.blocksRaycasts = true;
             _group.interactable = true;
+            _shown = true;
             ActivateSources();
         }
 
@@ -66,6 +67,7 @@ namespace _Project.Develop.Switch.Scenes
 
         public virtual async UniTask Hide(float duration, Ease ease)
         {
+            _shown = false;
             _group.blocksRaycasts = false;
             _group.interactable = false;
             await Tween.Alpha(_group, endValue: 0f, duration: duration, ease: ease);
@@ -105,9 +107,12 @@ namespace _Project.Develop.Switch.Scenes
 
         public bool ApplyAnomaly()
         {
-            if (anomalies.Count == 0) return false;
-            
-            var ano = anomalies[Random.Range(0, anomalies.Count)];
+            var candidates = _shown && this is EditingLocation
+                ? anomalies
+                : anomalies.FindAll(a => a.applyType != ApplyType.Mouse);
+            if (candidates.Count == 0) return false;
+
+            var ano = candidates[Random.Range(0, candidates.Count)];
             _currentAnomalies.Add(ano);
             anomalies.Remove(ano);
             OnApply(ano);
@@ -130,7 +135,7 @@ namespace _Project.Develop.Switch.Scenes
         {
             if (_currentAnomalies.Count == 0) return false;
             
-            var ano = anomalies[Random.Range(0, anomalies.Count)];
+            var ano = _currentAnomalies[Random.Range(0, _currentAnomalies.Count)];
             RemoveAnomaly(ano);
             
             return true;
