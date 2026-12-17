@@ -56,7 +56,11 @@
 			<destination>{69c8663b-df87-485d-bd91-7509837da6bd}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{80a3d315-0164-4209-9786-3769f880d143}" />
+	<object class="EventAutomatableProperties" id="{80a3d315-0164-4209-9786-3769f880d143}">
+		<property name="maximumDistance">
+			<value>7</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{aaf5f484-d38b-4dc7-82c6-863b8337393d}" />
 	<object class="GroupTrack" id="{9969de1e-45b5-4235-9e1a-a2d14a4973ce}">
 		<relationship name="modules">
@@ -72,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{69776298-9f40-4af9-a203-71cc62d0f4c4}">
+		<property name="volume">
+			<value>8.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{3586acd2-e514-4f76-984d-84efdb2dcb18}</destination>
 		</relationship>
@@ -116,6 +123,7 @@
 	<object class="MixerBusEffectChain" id="{3586acd2-e514-4f76-984d-84efdb2dcb18}">
 		<relationship name="effects">
 			<destination>{ca2f3138-8ce7-4cb5-919f-e23dce9b4195}</destination>
+			<destination>{49109e7c-8061-4b8f-88a7-11c9fbd88e62}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5bdb2b36-ed31-41c2-9862-554db0a46023}" />
@@ -132,6 +140,7 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{ca2f3138-8ce7-4cb5-919f-e23dce9b4195}" />
+	<object class="LoudnessMeter" id="{49109e7c-8061-4b8f-88a7-11c9fbd88e62}" />
 	<object class="MixerBusFader" id="{ee086b3a-bfab-4922-8804-02af06a3bc9e}" />
 	<object class="SpatialiserEffect" id="{9931a70f-5ca7-48d8-abaf-25dd318a5952}">
 		<property name="panBlend">

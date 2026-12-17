@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{18f1e6c3-79d8-419a-b8bb-28faec1c7f32}">
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{d965963c-7830-4a75-80aa-89381abbdfd8}</destination>
 		</relationship>
@@ -113,6 +116,8 @@
 	<object class="MixerBusEffectChain" id="{d965963c-7830-4a75-80aa-89381abbdfd8}">
 		<relationship name="effects">
 			<destination>{af664b9c-6beb-43db-a29b-cf389f8e4312}</destination>
+			<destination>{b592d482-4862-4d58-9ae7-eb432dcf7c0e}</destination>
+			<destination>{263e11c6-c05f-4c68-9673-063a49017935}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{76d0ad83-acef-4bbf-a977-03191356fb50}" />
@@ -124,5 +129,11 @@
 	</object>
 	<object class="MixerBusPanner" id="{cc1ec70a-e1bc-44ec-aa99-8cdd2d6d81ea}" />
 	<object class="MixerBusFader" id="{af664b9c-6beb-43db-a29b-cf389f8e4312}" />
+	<object class="GainEffect" id="{b592d482-4862-4d58-9ae7-eb432dcf7c0e}">
+		<property name="gain">
+			<value>5.5</value>
+		</property>
+	</object>
+	<object class="LoudnessMeter" id="{263e11c6-c05f-4c68-9673-063a49017935}" />
 	<object class="MixerBusFader" id="{19fca1d1-9340-4a05-a8ec-7abe888dbb22}" />
 </objects>

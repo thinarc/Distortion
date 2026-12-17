@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{7892a1d8-ceba-4dc3-92fe-8ffbf44aa2f0}">
+		<property name="volume">
+			<value>4</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{7994b647-c5a7-4e57-bc9f-df1da062f0d7}</destination>
 		</relationship>
@@ -103,9 +106,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{d6e6dc20-bc29-476d-8bf3-2fdba6ba3a65}">
-		<property name="volume">
-			<value>-2.5</value>
-		</property>
 		<property name="name">
 			<value>brush</value>
 		</property>

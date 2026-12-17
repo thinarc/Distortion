@@ -86,6 +86,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{5f7a7f08-4a8e-4827-b203-1c69a1e571bc}">
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{5298ce31-a872-43df-a3fb-261e422f7e42}</destination>
 		</relationship>
@@ -165,6 +168,7 @@
 		<relationship name="effects">
 			<destination>{52bc4474-a2ab-4dc0-bc70-a6e89d54aacc}</destination>
 			<destination>{1cacec5e-4dd6-4ead-a48b-4067bb262824}</destination>
+			<destination>{92f692c2-616e-4cc9-9d04-ee7baf7d34a6}</destination>
 			<destination>{d2490677-8f5a-40c0-b26b-98f74c80f253}</destination>
 		</relationship>
 	</object>
@@ -227,6 +231,11 @@
 		</property>
 		<property name="qualityC">
 			<value>1.20000005</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{92f692c2-616e-4cc9-9d04-ee7baf7d34a6}">
+		<property name="gain">
+			<value>4</value>
 		</property>
 	</object>
 	<object class="LoudnessMeter" id="{d2490677-8f5a-40c0-b26b-98f74c80f253}" />

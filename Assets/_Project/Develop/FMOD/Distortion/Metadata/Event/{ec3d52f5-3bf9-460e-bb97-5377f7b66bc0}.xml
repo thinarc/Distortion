@@ -86,6 +86,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{55c25f6d-986b-4f57-8537-45f83c3680e9}">
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{cee97a0c-865f-4e99-b3b7-b1e7ba7c9d5f}</destination>
 		</relationship>
@@ -118,7 +121,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{da0de281-fc0e-4a95-91e8-c8489163a887}">
 		<property name="volume">
-			<value>-2.5</value>
+			<value>-1</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -153,6 +156,9 @@
 	<object class="MixerBusEffectChain" id="{cee97a0c-865f-4e99-b3b7-b1e7ba7c9d5f}">
 		<relationship name="effects">
 			<destination>{d049c550-6798-4fb2-b98f-2b234f7725d9}</destination>
+			<destination>{c60b250a-c8e9-43dc-ae33-d5f4e2136a00}</destination>
+			<destination>{0986ee25-7be7-407c-ba9d-84e91a907c2d}</destination>
+			<destination>{e9ebb229-1bfd-46b7-8901-1508aa6241b6}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{d75bb529-4e68-483e-8986-cfdd726d40a0}" />
@@ -195,6 +201,29 @@
 	</object>
 	<object class="MixerBusPanner" id="{71d1d181-8e46-4beb-b4ad-0c4d59a31510}" />
 	<object class="MixerBusFader" id="{d049c550-6798-4fb2-b98f-2b234f7725d9}" />
+	<object class="MultibandEqEffect" id="{c60b250a-c8e9-43dc-ae33-d5f4e2136a00}">
+		<property name="filterTypeB">
+			<value>11</value>
+		</property>
+		<property name="frequencyA">
+			<value>12063.5361</value>
+		</property>
+		<property name="frequencyB">
+			<value>700</value>
+		</property>
+		<property name="qualityA">
+			<value>0.465646803</value>
+		</property>
+		<property name="qualityB">
+			<value>0.339380294</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{0986ee25-7be7-407c-ba9d-84e91a907c2d}">
+		<property name="gain">
+			<value>10</value>
+		</property>
+	</object>
+	<object class="LoudnessMeter" id="{e9ebb229-1bfd-46b7-8901-1508aa6241b6}" />
 	<object class="MixerBusFader" id="{f942e3ac-084d-419a-aee6-f36da5579861}" />
 	<object class="MultibandEqEffect" id="{d8e65255-98c5-48cb-961d-e44ebbecb86a}">
 		<property name="frequencyA">

@@ -17,6 +17,7 @@
 	<object class="MixerBusEffectChain" id="{1ff62055-b47b-4c7c-9fd2-412fa117ff0b}">
 		<relationship name="effects">
 			<destination>{c01f14c9-53bd-4a46-9ec4-b811b4d07891}</destination>
+			<destination>{9889e5b6-1ab6-4496-9598-ab1bdbf712bc}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{bde91742-bed7-4476-bc3d-e501f161dcf4}">
@@ -25,4 +26,5 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{c01f14c9-53bd-4a46-9ec4-b811b4d07891}" />
+	<object class="LoudnessMeter" id="{9889e5b6-1ab6-4496-9598-ab1bdbf712bc}" />
 </objects>

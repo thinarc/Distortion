@@ -498,6 +498,7 @@
 		<property name="length">
 			<value>45.176479166666667</value>
 		</property>
+		<property name="name" />
 		<property name="volume">
 			<value>10</value>
 		</property>
@@ -1400,6 +1401,10 @@
 			<destination>{f597f331-6639-4685-a29f-75cc5a16b1f8}</destination>
 			<destination>{d743c852-b10c-4aab-8fd4-afbe4cc4bc7c}</destination>
 			<destination>{896256d7-6287-4338-8196-5d3ecfdf972f}</destination>
+			<destination>{c980ee42-5aff-4397-a8de-e6f8cbacf1ef}</destination>
+			<destination>{8cb0937c-656e-4c4e-8f1b-2e974e6b330d}</destination>
+			<destination>{25d7e615-735c-429d-a9fb-761dfb0677f8}</destination>
+			<destination>{2ecc815e-f6ad-4b5c-a74c-8598dddb5275}</destination>
 			<destination>{be2bb457-0a02-4743-903f-cb1c55d66b1b}</destination>
 		</relationship>
 	</object>
@@ -2161,6 +2166,44 @@
 		<relationship name="mixerReturn">
 			<destination>{9a0ace9c-c953-4eee-9b5a-14b675226d3b}</destination>
 		</relationship>
+	</object>
+	<object class="GainEffect" id="{c980ee42-5aff-4397-a8de-e6f8cbacf1ef}">
+		<property name="gain">
+			<value>10</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{8cb0937c-656e-4c4e-8f1b-2e974e6b330d}">
+		<property name="gain">
+			<value>9.5</value>
+		</property>
+	</object>
+	<object class="MultibandEqEffect" id="{25d7e615-735c-429d-a9fb-761dfb0677f8}">
+		<property name="filterTypeB">
+			<value>11</value>
+		</property>
+		<property name="frequencyA">
+			<value>21999.9902</value>
+		</property>
+		<property name="frequencyB">
+			<value>9000</value>
+		</property>
+		<property name="qualityA">
+			<value>1.537714</value>
+		</property>
+		<property name="qualityB">
+			<value>0.199999988</value>
+		</property>
+	</object>
+	<object class="MultibandEqEffect" id="{2ecc815e-f6ad-4b5c-a74c-8598dddb5275}">
+		<property name="filterTypeA">
+			<value>11</value>
+		</property>
+		<property name="frequencyA">
+			<value>1300</value>
+		</property>
+		<property name="qualityA">
+			<value>0.419999987</value>
+		</property>
 	</object>
 	<object class="LoudnessMeter" id="{be2bb457-0a02-4743-903f-cb1c55d66b1b}" />
 	<object class="AutomationPoint" id="{6a40af7b-7232-4016-be7a-937c826ddebc}">

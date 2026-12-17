@@ -116,6 +116,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{d507c02c-4e6f-4007-ace8-022551123751}">
+		<property name="volume">
+			<value>6</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{502b4909-db54-43a0-987b-7d10eec599f0}</destination>
 		</relationship>
@@ -254,6 +257,9 @@
 	<object class="MixerBusEffectChain" id="{502b4909-db54-43a0-987b-7d10eec599f0}">
 		<relationship name="effects">
 			<destination>{e686efc6-71df-4c2c-b759-6c19a732ea57}</destination>
+			<destination>{d5569236-68d4-413a-8006-7be89294353f}</destination>
+			<destination>{95affa3a-c4dd-44b9-8236-f174962576ff}</destination>
+			<destination>{cbb1dc77-c791-4209-a8ad-318ace7e9d4e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{986b3896-1d40-4da1-bef3-819b0858f4f5}" />
@@ -359,6 +365,29 @@
 	</object>
 	<object class="MixerBusPanner" id="{0e8a9dd8-bb9e-44c7-a410-25ef2779f986}" />
 	<object class="MixerBusFader" id="{e686efc6-71df-4c2c-b759-6c19a732ea57}" />
+	<object class="MultibandEqEffect" id="{d5569236-68d4-413a-8006-7be89294353f}">
+		<property name="filterTypeB">
+			<value>11</value>
+		</property>
+		<property name="frequencyA">
+			<value>21999.9902</value>
+		</property>
+		<property name="frequencyB">
+			<value>2770.78125</value>
+		</property>
+		<property name="qualityA">
+			<value>0.634002149</value>
+		</property>
+		<property name="qualityB">
+			<value>0.954953492</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{95affa3a-c4dd-44b9-8236-f174962576ff}">
+		<property name="gain">
+			<value>1.5</value>
+		</property>
+	</object>
+	<object class="LoudnessMeter" id="{cbb1dc77-c791-4209-a8ad-318ace7e9d4e}" />
 	<object class="AutomationCurve" id="{c9355806-2660-4a1e-a393-b5db218c4667}">
 		<relationship name="parameter">
 			<destination>{b68a24b0-a480-4c58-9c61-9f599adb0384}</destination>
@@ -401,7 +430,7 @@
 	</object>
 	<object class="AutomationPoint" id="{c99c0d5f-424e-4e7d-8271-47f984b0e36a}">
 		<property name="position">
-			<value>22.5859375</value>
+			<value>22.58819583333333</value>
 		</property>
 		<property name="value">
 			<value>1</value>
