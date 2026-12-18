@@ -1,0 +1,229 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Table_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: 8e16152caea97b3439c66f1db997e20e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46979688533319680
+    m_Localized: Lista do arquivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485504
+    m_Localized: 'Spray
+
+      protetor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485505
+    m_Localized: "\xD4nibus\n16/11/2001"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485506
+    m_Localized: '1. Escova
+
+      2. Borracha
+
+      3. Spray protetor
+
+      4.
+      Virar a foto
+
+      5. Conferir a data
+
+      na lista
+
+      6. Arquivar a
+      foto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42900032315392
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42938116595712
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42987156398080
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49791768715264
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50668663463936
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77569775886336
+    m_Localized: fotos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542829013688320
+    m_Localized: "Espa\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004163798556672
+    m_Localized: Tem certeza de que deseja <color=#081661>sair</color>?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004228961263616
+    m_Localized: Sim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004249953755136
+    m_Localized: "N\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485507
+    m_Localized: Arquivar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485508
+    m_Localized: Guardar foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485509
+    m_Localized: Noite {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485510
+    m_Localized: "Recome\xE7ar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485511
+    m_Localized: "Voc\xEA perdeu o prazo de novo. N\xE3o podemos dar outra chance.
+      Voc\xEA est\xE1 demitido. Devolva o crach\xE1 amanh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191333989474304
+    m_Localized: Restaure as fotos e fique de olho na barra de ansiedade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191357716652032
+    m_Localized: Reduza a ansiedade para trabalhar melhor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191374611308544
+    m_Localized: "Voc\xEA s\xF3 pode trabalhar com a cortina aberta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191389039714304
+    m_Localized: "Cumpra a meta at\xE9 as 6 da manh\xE3 sem perder a cabe\xE7a (se
+      poss\xEDvel)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32134661562949632
+    m_Localized: "Clique na linha certa para risc\xE1-la"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32134690595921920
+    m_Localized: "Clique na foto para vir\xE1-la"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6606903277772800
+    m_Localized: "...\nZzz...\nS\xF3 mais um pouco...\nPor hoje chega...\nS\xF3 deitar
+      um pouco...\nBem que eu podia dormir...\nMeus olhos est\xE3o fechando...\nDepois
+      eu resolvo...\nS\xF3 um instante...\nAt\xE9 amanh\xE3...\nCinco minutos...\nJ\xE1
+      \xE9 tarde..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6607070307540992
+    m_Localized: "...\nAbrir a janela...\nEst\xE1 abafado aqui...\nAssim est\xE1
+      melhor...\nMais um pouco...\nVou ficar aqui um pouco...\nCalma...\nS\xF3 um
+      minuto...\nPreciso de ar...\nDeixar a janela aberta...\nAgora estou bem...\nS\xF3
+      ficar aqui..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6607126242779136
+    m_Localized: "...\nOs comprimidos...\nMais um...\nDeve fazer efeito...\nEsperar
+      um pouco...\nAgora n\xE3o...\nDepois...\nTudo bem...\nUm basta...\nVamos ver...\nN\xE3o
+      \xE9 nada...\nMais um pouco..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24384332217966592
+    m_Localized: "1. Casamento, 20/04/2004\n2. Gato, 10/08/2004\n3. Montanhas, 04/09/2001\n4.
+      Quiosque, 05/06/2002\n5. Formanda, 25/05/2001\n6. Floresta, 07/05/2002\n7.
+      Banquete, 08/05/2005\n8. Cachorro, 09/08/2001\n9. Dan\xE7arino, 14/01/2004\n10.
+      \xD4nibus, 18/06/2002\n11. Garagem, 17/01/2003\n12. Amigos, 20/07/2003\n13.
+      Ano-Novo, 31/12/2003\n14. Praia, 14/07/2005\n15. Fogueira, 06/06/2002\n16.
+      Refrigerante, 16/08/2001\n17. Programa de TV, 30/03/2004\n18. Micro-\xF4nibus,
+      02/09/2003\n19. Crian\xE7as, 11/07/2001"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485512
+    m_Localized: "Droga. Preciso montar o arquivo de fotos da fam\xEDlia Kurkin at\xE9
+      amanh\xE3 de manh\xE3. O pessoal da reda\xE7\xE3o j\xE1 est\xE1 reclamando..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485513
+    m_Localized: "A l\xE2mpada queimou. Claro. Que hora perfeita. Tudo bem, poste
+      de luz, hoje voc\xEA vai salvar meu emprego."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485514
+    m_Localized: "Enquanto trabalho, preciso <color=#081661>manter a janela aberta</color>.
+      Que condi\xE7\xF5es horr\xEDveis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485515
+    m_Localized: "\xC9 bom parar de trabalhar de vez em quando pra <color=#081661>dar
+      uma olhada na janela</color>. Se eu vir algo estranho, vou <color=#081661>fechar
+      a cortina</color> na hora por uns dois segundos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485516
+    m_Localized: "Bom, m\xE3os \xE0 obra! Preciso terminar at\xE9 as 6 da manh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485517
+    m_Localized: Primeiro a <color=#081661>escova</color>, depois a <color=#081661>borracha
+      limpa-tipos</color> e a <color=#081661>camada protetora</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485518
+    m_Localized: Vou virar a foto e <color=#081661>conferir a data</color> na lista.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485519
+    m_Localized: Vou <color=#081661>riscar</color> a linha correspondente na lista.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485520
+    m_Localized: "A data bate? A foto vai pro <color=#081661>arquivo</color>. Se
+      n\xE3o, pra <color=#081661>gaveta</color>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485521
+    m_Localized: "Meu quarto me d\xE1 medo. Parece um caix\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485522
+    m_Localized: "E esse mau pressentimento n\xE3o me deixa em paz... \xC9 melhor
+      mesmo fazer umas pausas no trabalho e <color=#081661>olhar pela janela</color>.
+      Vai saber."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485523
+    m_Localized: "Bom, m\xE3os \xE0 obra! Preciso cumprir a meta at\xE9 as 6 da manh\xE3
+      sem enlouquecer no escuro. Moleza..."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

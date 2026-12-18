@@ -20,23 +20,20 @@ namespace _Project.Develop.Editing.States
         public RotateState WithPhoto(EditingPhoto photoToRotate)
         {
             _photoToRotate = photoToRotate;
-            _effects ??= photoToRotate.GetComponentInParent<UIEffects>();
+            _effects = photoToRotate.GetComponentInParent<UIEffects>();
             return this;
         }
         
-        public async UniTask Enter()
+        public UniTask Enter()
         {
-            var controller = G.Get<EditController>();
-            var revision = controller.Revision;
             G.Get<EventBus>().PhotoDown += OnPhotoDown;
             _editView.ShowPhotoTip();
-            await UniTask.CompletedTask;
-            if (revision != controller.Revision) return;
+            return UniTask.CompletedTask;
         }
 
-        private void OnPhotoDown() => G.Get<EditController>().StateController.ChangeState(G.Get<EditController>().DecisionState.WithPhoto(_photoToRotate));
+        private void OnPhotoDown() => Flip().Forget();
 
-        public async UniTask Exit()
+        private async UniTask Flip()
         {
             var controller = G.Get<EditController>();
             var revision = controller.Revision;
@@ -46,20 +43,20 @@ namespace _Project.Develop.Editing.States
             
             G.Get<SoundController>().ActionHandle.PlayPhoto();
             
-            _effects.SetEffect(UIEffectType.PressScale, true);
-            _effects.SetEffect(UIEffectType.HoverMove, false);
-            
-            _effects.enabled = true;
-            
-            await Tween.Rotation(_effects.transform, endValue: new Vector3(0f, 90f, 0f), duration: 0.15f, ease: Ease.InQuad);
+            // Let the flip reach 180 degrees before handing rotation back to UIEffects.
+            _effects.enabled = false;
+            await Tween.LocalRotation(_effects.transform, endValue: new Vector3(0f, 90f, 0f), duration: 0.15f, ease: Ease.InQuad);
             if (revision != controller.Revision) return;
             
-            _photoToRotate.Image.sprite = _photoToRotate.BackdropPhoto;
+            _photoToRotate.ShowBack();
             _editView.SpotsGroup.alpha = 0;
 
-            await Tween.Rotation(_effects.transform, endValue: new Vector3(0f, 180f, 0f), duration: 0.25f, ease: Ease.OutQuad);
+            await Tween.LocalRotation(_effects.transform, endValue: new Vector3(0f, 180f, 0f), duration: 0.25f, ease: Ease.OutQuad);
             if (revision != controller.Revision) return;
+            controller.StateController.ChangeState(controller.DecisionState.WithPhoto(_photoToRotate));
         }
+
+        public UniTask Exit() => UniTask.CompletedTask;
 
         public void Dispose()
         {

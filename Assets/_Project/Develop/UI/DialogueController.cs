@@ -65,6 +65,7 @@ namespace _Project.Develop.UI
         public void Init()
         {
             if (_bus != null) return;
+            GameText.Fit(_text);
             _bus = G.Get<EventBus>();
             _bus.Pause += OnPause;
             _bus.Resume += OnResume;
@@ -125,17 +126,11 @@ namespace _Project.Develop.UI
 
             if (_index == _lines.Length - 1) MarkTutorialCueRead();
             if (++_index < _lines.Length) ShowLine();
-            else
-            {
-                var completedTutorial = _activeCueCompletesTutorial;
-                Close();
-                if (completedTutorial) TutorialDialogueCompleted = true;
-            }
+            else Close();
         }
 
         public void Close()
         {
-            var duration = IsEditingHint ? 0.15f : disappearDuration;
             _activeCueCompletesTutorial = false;
             _activeTutorialLastLine = 0;
             if (_prepareLine != null) StopCoroutine(_prepareLine);
@@ -143,7 +138,7 @@ namespace _Project.Develop.UI
             _lines = null;
             _resumeWriting = false;
             _writer.StopWriter();
-            UpdateVisibility(duration, Ease.InOutSine);
+            UpdateVisibility(disappearDuration, Ease.InOutSine);
         }
 
         public void SetLocationVisible(bool visible, float duration, Ease ease, string location = null)
@@ -170,9 +165,9 @@ namespace _Project.Develop.UI
         private void UpdateVisibility(float duration, Ease ease)
         {
             _fade.Stop();
-            _group.interactable = false;
-            _group.blocksRaycasts = false;
             var visible = CanShow;
+            _group.interactable = visible;
+            _group.blocksRaycasts = visible;
             if (!visible)
             {
                 _resumeWriting |= _writer.IsWriting;
@@ -185,12 +180,7 @@ namespace _Project.Develop.UI
             }
 
             _fade = Tween.Custom(_visibility, visible ? 1f : 0f, duration, ApplyVisibility,
-                    ease, useUnscaledTime: true)
-                .OnComplete(() =>
-                {
-                    _group.interactable = CanShow && !IsEditingHint;
-                    _group.blocksRaycasts = _group.interactable;
-                });
+                ease, useUnscaledTime: true);
         }
 
         private void OnDestroy()

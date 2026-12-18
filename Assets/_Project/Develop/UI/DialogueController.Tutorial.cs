@@ -35,14 +35,14 @@ namespace _Project.Develop.UI
 
         public static bool TutorialInProgress => G.Has<DialogueController>() &&
             G.Get<DialogueController>()._tutorialDialogueEnabled &&
-            !G.Get<DialogueController>().TutorialDialogueCompleted && TutorialSettings.ShouldShow;
+            !G.Get<DialogueController>().TutorialDialogueCompleted && TutorialSettings.Enabled;
 
         private float _editingHintTime;
         private bool IsEditingHint => IsActive && _activeTutorialLocation == "Editing";
 
         public bool CanNavigateTo(string location)
         {
-            if (!_tutorialDialogueEnabled || TutorialDialogueCompleted || !TutorialSettings.ShouldShow) return true;
+            if (!_tutorialDialogueEnabled || TutorialDialogueCompleted || !TutorialSettings.Enabled) return true;
             if (_reachedEditing)
                 return _tutorialLocation == "Editing"
                     ? _firstPhotoCompleted && location == "Workplace"
@@ -68,12 +68,17 @@ namespace _Project.Develop.UI
         private void MarkTutorialCueRead()
         {
             if (_activeTutorialLastLine != 0) _readTutorialCues.Add(_activeTutorialLastLine);
+            if (!_activeCueCompletesTutorial) return;
+            TutorialSettings.CompleteDialogue();
+            TutorialDialogueCompleted = true;
+            _tutorialDialogueEnabled = false;
         }
 
         private void StartTutorialDialogue()
         {
             _restartTutorialDialogue = false;
-            if (!TutorialSettings.ShouldShow || _tutorialDialogueEnabled || _tutorialLines.Count > 0) return;
+            TutorialDialogueCompleted = TutorialSettings.DialogueCompleted;
+            if (TutorialDialogueCompleted || !TutorialSettings.Enabled || _tutorialDialogueEnabled || _tutorialLines.Count > 0) return;
             _tutorialDialogueEnabled = true;
             QueueTutorialCue("Workplace", 1, 2);
         }
@@ -81,7 +86,7 @@ namespace _Project.Develop.UI
         private void Update()
         {
             if (!_tutorialDialogueEnabled) return;
-            if (!TutorialSettings.ShouldShow)
+            if (!TutorialSettings.Enabled)
             {
                 StopTutorialDialogue();
                 return;
@@ -109,9 +114,15 @@ namespace _Project.Develop.UI
             if (_tutorialLocation == "Editing")
             {
                 var mouse = Mouse.current;
-                if (mouse != null && mouse.leftButton.isPressed)
+                if (mouse != null && (mouse.leftButton.isPressed || mouse.leftButton.wasReleasedThisFrame))
                 {
-                    if (IsEditingHint && mouse.delta.ReadValue().sqrMagnitude > 0f) Close();
+                    if (IsEditingHint && mouse.leftButton.isPressed && mouse.delta.ReadValue().sqrMagnitude > 0f)
+                    {
+                        var canvas = _button.targetGraphic.canvas;
+                        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                        if (!RectTransformUtility.RectangleContainsScreenPoint(_rect, mouse.position.ReadValue(), camera))
+                            Close();
+                    }
                     return;
                 }
 
@@ -122,7 +133,8 @@ namespace _Project.Develop.UI
                 }
             }
 
-            if (IsActive) return;
+            // Keep the outgoing text intact until its fade finishes.
+            if (IsActive || (_fade.isAlive && _visibility > 0f)) return;
             var index = _tutorialCues.FindIndex(cue => cue.Location == _tutorialLocation);
             if (index < 0) return;
             var cue = _tutorialCues[index];
@@ -136,7 +148,7 @@ namespace _Project.Develop.UI
 
         private void QueueTutorialCue(string location, params int[] numbers)
         {
-            if (!_tutorialDialogueEnabled || !TutorialSettings.ShouldShow || _tutorialLines.Contains(numbers[0])) return;
+            if (!_tutorialDialogueEnabled || !TutorialSettings.Enabled || _tutorialLines.Contains(numbers[0])) return;
             var lines = new string[numbers.Length];
             for (var i = 0; i < numbers.Length; i++)
             {
@@ -155,7 +167,6 @@ namespace _Project.Develop.UI
             {
                 // An allowed departure completes this step even if its dialogue is still open.
                 MarkTutorialCueRead();
-                if (_activeCueCompletesTutorial) TutorialDialogueCompleted = true;
                 Close();
             }
             _tutorialCues.RemoveAll(cue => cue.Location == _tutorialLocation);
@@ -205,7 +216,6 @@ namespace _Project.Develop.UI
         private void ResetTutorialDialogue()
         {
             StopTutorialDialogue();
-            TutorialDialogueCompleted = false;
             _readTutorialCues.Clear();
             _visitedStreet = false;
             _returnedFromStreet = false;
@@ -219,6 +229,8 @@ namespace _Project.Develop.UI
         private void RestartTutorialDialogue()
         {
             if (_restartTutorialDialogue) StartTutorialDialogue();
+            // A quota can finish the tutorial without the final dialogue at the desk.
+            else TutorialDialogueCompleted = TutorialSettings.DialogueCompleted;
         }
     }
 }

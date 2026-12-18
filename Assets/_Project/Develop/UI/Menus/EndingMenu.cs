@@ -70,6 +70,14 @@ namespace _Project.Develop.UI.Menus
             blackScreen.raycastTarget = true;
             
             await langSelector.Show(duration: 0.4f, startDelay: 0.2f);
+            foreach (var button in buttonsGroup.GetComponentsInChildren<Button>(true))
+            {
+                var label = button.GetComponentInChildren<TMP_Text>(true);
+                GameText.Fit(label);
+                label.text = GameText.Get(button == retryButton ? "ending.retry" : "menu.exit");
+            }
+            GameText.Fit(nightsCounter);
+            GameText.Fit(_dialogText);
             
             _ = Tween.Alpha(blackScreen, endValue: 0f, duration: 0.4f);
             await langSelector.Hide(duration: 0.3f);
@@ -79,6 +87,7 @@ namespace _Project.Develop.UI.Menus
 
         private void OnPassNight(int completedNights)
         {
+            if (DialogueController.TutorialInProgress) TutorialSettings.CompleteDialogue();
             OnPassNightAsync(completedNights).Forget();
         }
 
@@ -93,8 +102,8 @@ namespace _Project.Develop.UI.Menus
             _ = Tween.Alpha(blackScreen, endValue: 1f, duration: 0.4f);
             blackScreen.raycastTarget = true;
             
-            var index = nightsCounter.text.LastIndexOf(' ');
-            nightsCounter.text = $"{nightsCounter.text[..index]} {completedNights}";
+            var night = GameText.Get("ending.night");
+            nightsCounter.text = string.Format(night, completedNights);
             await Tween.Alpha(nightsCounter, endValue: 1f, duration: 0.2f, startDelay: 0.2f);
 
             await UniTask.Delay(240);
@@ -102,7 +111,7 @@ namespace _Project.Develop.UI.Menus
             
             await UniTask.Delay(500);
 
-            nightsCounter.text = $"{nightsCounter.text[..index]} {completedNights + 1}";
+            nightsCounter.text = string.Format(night, completedNights + 1);
             
             await UniTask.Delay(700);
             
@@ -256,7 +265,7 @@ namespace _Project.Develop.UI.Menus
             averageGroup.blocksRaycasts = false;
             averageGroup.interactable = false;
             
-            var phrase = _dialogText.text;
+            var phrase = GameText.Get("ending.dialogue");
             _dialogText.text = "";
             
             // Use the tutorial dialogue's soft fade and appearance timing.

@@ -82,6 +82,12 @@ namespace _Project.Develop.UI.Menus
         public async UniTaskVoid ApplyRest(float multiplier, RestType restType)
         {
             if (_rest || _disabled) return;
+            if (!GameText.UsesOriginalArt && !_tmp.enableAutoSizing)
+            {
+                // This strip is shorter than one line. Keep its original center.
+                _tmp.margin = new Vector4(0, -40, 0, -40);
+                GameText.Fit(_tmp);
+            }
 
             var revision = _revision;
             var source = _source = new AnxietySource(-15f);

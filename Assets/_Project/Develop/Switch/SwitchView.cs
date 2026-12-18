@@ -21,6 +21,7 @@ namespace _Project.Develop.Switch
         private CanvasGroup _group;
         
         private bool _init;
+        public bool Resetting { get; private set; }
         private DirectionsData _currentDirections;
 
         private void LateUpdate()
@@ -66,6 +67,8 @@ namespace _Project.Develop.Switch
             eventBus.EffectApply += OnPause;
             eventBus.EffectRemove += OnResume;
             eventBus.SceneReset += OnSceneReset;
+            eventBus.PreSceneReset += OnPreSceneReset;
+            eventBus.SceneReady += OnSceneReady;
         }
         
         private void OnBothSidesChanged()
@@ -76,14 +79,24 @@ namespace _Project.Develop.Switch
 
         private void OnPause()
         {
+            Tween.StopAll(_group);
             if (_group.alpha != 0) Tween.Alpha(_group, endValue: 0f, duration: 0.3f, Ease.InOutSine, useUnscaledTime: true);
             _group.interactable = false;
         }
 
         private void OnResume()
         {
+            if (Resetting || _currentDirections == null) return;
             Tween.Alpha(_group, endValue: 1f, duration: 0.4f, Ease.InOutSine).OnComplete(() => _group.interactable = true);
         }
+
+        private void OnPreSceneReset()
+        {
+            Resetting = true;
+            _group.interactable = false;
+        }
+
+        private void OnSceneReady() => Resetting = false;
 
         private void OnSceneReset()
         {
@@ -104,6 +117,7 @@ namespace _Project.Develop.Switch
         public async UniTask ChangeLocation(BaseLocation current, BaseLocation target)
         {
             InteractButtons(null);
+            if (Resetting) SetVisibleDirections(target.Config.directions);
             
             if (current != null)
             {
@@ -142,13 +156,17 @@ namespace _Project.Develop.Switch
                 return;
             }
             
+            SetVisibleDirections(directions);
+            OnResume();
+            OnBothSidesChanged();
+        }
+
+        private void SetVisibleDirections(DirectionsData directions)
+        {
             buttons[0].gameObject.SetActive(!string.IsNullOrEmpty(directions.left));
             buttons[1].gameObject.SetActive(!string.IsNullOrEmpty(directions.right));
             buttons[2].gameObject.SetActive(!string.IsNullOrEmpty(directions.bottom));
             buttons[3].gameObject.SetActive(!string.IsNullOrEmpty(directions.up));
-            
-            OnResume();
-            OnBothSidesChanged();
         }
 
         private void OnDestroy()
@@ -161,6 +179,8 @@ namespace _Project.Develop.Switch
             eventBus.EffectApply -= OnPause;
             eventBus.EffectRemove -= OnResume;
             eventBus.SceneReset -= OnSceneReset;
+            eventBus.PreSceneReset -= OnPreSceneReset;
+            eventBus.SceneReady -= OnSceneReady;
         }
     }
 }

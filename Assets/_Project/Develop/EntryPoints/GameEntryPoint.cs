@@ -70,6 +70,8 @@ namespace _Project.Develop.EntryPoints
             }
             else endingMenu = G.Get<EndingMenu>();
             
+            GameText.FitScene();
+            Editing.Photo.ArchiveLabels.SetUp(editView, sprayTool.transform);
             await mainMenu.ShowMenu();
             
             _anxietyController = new AnxietyController(stats);

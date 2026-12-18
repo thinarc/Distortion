@@ -22,9 +22,16 @@ namespace _Project.Develop.Editing.Photo
         [SerializeField] private Vector2 rowHitPadding = new(12f, 8f);
 
         [SerializeField, Space(5)] private Sprite rotatedList;
+        [SerializeField] private Sprite openHand;
+        [SerializeField] private Sprite closedHand;
+
+        private const string FlipLearnedKey = "checklist.flip-learned";
+        private Tween _swipeTween;
+        private CanvasGroup _swipeHint;
 
         private Image _image;
         private Sprite _baseList;
+        internal GameObject Title { get; set; }
         
         private Image[] _strikes;
         private TextMeshProUGUI[] _strings;
@@ -48,6 +55,7 @@ namespace _Project.Develop.Editing.Photo
 
         public void StopEditing()
         {
+            HideSwipeHint();
             _revision++;
             _numberToCrossOut = -1;
             _isRotating = false;
@@ -76,6 +84,7 @@ namespace _Project.Develop.Editing.Photo
             // An inactive checklist may be reset before Start initializes its visuals.
             if (_image == null) return;
             _image.sprite = _rotated ? rotatedList : _baseList;
+            if (Title != null) Title.SetActive(!_rotated);
             transform.localRotation = Quaternion.identity;
             transform.localScale = Vector3.one;
             for (var i = 0; i < 10; i++)
@@ -86,7 +95,11 @@ namespace _Project.Develop.Editing.Photo
             }
         }
 
-        private void OnDestroy() => _revision++;
+        private void OnDestroy()
+        {
+            _revision++;
+            _swipeTween.Stop();
+        }
 
         private void Start()
         {
@@ -185,6 +198,16 @@ namespace _Project.Develop.Editing.Photo
 
         }
 
+        internal void FitRows()
+        {
+            if (GameText.UsesOriginalArt) return;
+            foreach (var row in stringsContainer.GetComponentsInChildren<TextMeshProUGUI>(true))
+            {
+                row.textWrappingMode = TextWrappingModes.NoWrap;
+                GameText.Fit(row);
+            }
+        }
+
         public void SetText(string text)
         {
             _strings ??= stringsContainer.GetComponentsInChildren<TextMeshProUGUI>();
@@ -239,6 +262,8 @@ namespace _Project.Develop.Editing.Photo
             }
             
             _isRotating = true;
+            var teachingFlip = _swipeTween.isAlive;
+            HideSwipeHint();
             G.Get<SoundController>().ActionHandle.PlayPhoto();
             _rotated = !_rotated;
             
@@ -246,6 +271,7 @@ namespace _Project.Develop.Editing.Photo
             await Tween.LocalRotation(transform, midEuler, duration: 0.25f, ease: Ease.InQuad);
             if (revision != _revision) return;
 
+            if (Title != null) Title.SetActive(!_rotated);
             if (_rotated)
             {
                 _image.sprite = rotatedList;
@@ -289,6 +315,74 @@ namespace _Project.Develop.Editing.Photo
             }
             
             _isRotating = false;
+            if (teachingFlip)
+            {
+                PlayerPrefs.SetInt(FlipLearnedKey, 1);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private void HideSwipeHint()
+        {
+            _swipeTween.Stop();
+            if (_swipeHint != null) _swipeHint.gameObject.SetActive(false);
+        }
+
+        private void ShowSwipeHint()
+        {
+            if (PlayerPrefs.GetInt(FlipLearnedKey) != 0) return;
+            var direction = _rotated ? 1f : -1f;
+            if (_swipeHint == null)
+            {
+                var root = new GameObject("Checklist swipe", typeof(RectTransform), typeof(CanvasGroup));
+                _swipeHint = root.GetComponent<CanvasGroup>();
+                _swipeHint.blocksRaycasts = false;
+                var rect = (RectTransform)root.transform;
+                rect.SetParent(transform, false);
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+                rect.anchoredPosition = Vector2.up * 20f;
+                AddIcon("Shadow", openHand, 72f);
+                AddIcon("Hand", openHand, 72f);
+            }
+
+            _swipeHint.gameObject.SetActive(true);
+            var shadow = _swipeHint.transform.GetChild(0).GetComponent<Image>();
+            var hand = _swipeHint.transform.GetChild(1).GetComponent<Image>();
+            _swipeHint.alpha = 0f;
+            _swipeTween = Tween.Custom(0f, 1f, 2.4f, t =>
+            {
+                float Phase(float start, float end) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(start, end, t));
+                var enter = Phase(0f, 0.14f);
+                var press = Phase(0.14f, 0.23f) - Phase(0.49f, 0.59f);
+                var sweep = Phase(0.24f, 0.51f);
+                var arc = Mathf.Sin(sweep * Mathf.PI);
+                var settle = Phase(0.51f, 0.64f);
+                var lift = Phase(0.56f, 0.76f);
+                _swipeHint.alpha = enter * (1f - Phase(0.65f, 0.8f));
+
+                // Pull back, drag along a shallow arc, then ease out of the overshoot.
+                var x = -68f - 12f * press + 139f * sweep - 9f * settle;
+                var y = 14f * (1f - enter) - 9f * press + 8f * arc + 16f * lift;
+                var scale = 0.92f + 0.08f * enter - 0.15f * press + 0.06f * lift;
+                hand.sprite = shadow.sprite = press > 0.72f ? closedHand : openHand;
+                hand.rectTransform.anchoredPosition = new Vector2(direction * x, y);
+                hand.rectTransform.localScale = shadow.rectTransform.localScale = Vector3.one * scale;
+                hand.rectTransform.localRotation = shadow.rectTransform.localRotation =
+                    Quaternion.Euler(0f, 0f, direction * (7f * press - 17f * arc));
+                shadow.rectTransform.anchoredPosition = hand.rectTransform.anchoredPosition + Vector2.down * (8f - 5f * press);
+                shadow.color = new Color(0.02f, 0.08f, 0.09f, 0.22f + 0.16f * press);
+
+            }, Ease.Linear, cycles: -1);
+
+            void AddIcon(string label, Sprite sprite, float size)
+            {
+                var icon = new GameObject(label, typeof(Image)).GetComponent<Image>();
+                icon.rectTransform.SetParent(_swipeHint.transform, false);
+                icon.rectTransform.sizeDelta = Vector2.one * size;
+                icon.sprite = sprite;
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+            }
         }
 
         private async UniTaskVoid Disable()
@@ -305,6 +399,7 @@ namespace _Project.Develop.Editing.Photo
             _toolTrigger.Enable();
             
             _numberToCrossOut = numberToCrossOut;
+            if ((_numberToCrossOut >= 10) != _rotated) ShowSwipeHint();
 
             if (_numberToCrossOut < 10 && !_rotated)
             {

@@ -15,8 +15,44 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: 347591dea0a5da94c9696b6899af0eec
   m_SerializeEntries:
+  - m_GUID: 17da09190f0f28840a34fbf0bdffa969
+    m_Address: Deutsch
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8abe74bd0796bd84a808cfa94c1e6701
     m_Address: Russian (Russia) (ru-RU)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b980ab6b06bc75a4bbe481d1628a8ffd
+    m_Address: "\u7B80\u4F53\u4E2D\u6587"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb64759677cb04b4d9f2b84295605d20
+    m_Address: "\u65E5\u672C\u8A9E"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c812bab681c745b4abcd525283c5fa17
+    m_Address: "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e351697a8e460164e9830ee7eb23e487
+    m_Address: "Fran\xE7ais"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eda1ea37e24e1ca44856e9fe3cc27af7
+    m_Address: "Espa\xF1ol"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale

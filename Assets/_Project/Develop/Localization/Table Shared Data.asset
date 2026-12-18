@@ -32,9 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 50668663463936
-    m_Key: 'menu.continue
-
-'
+    m_Key: menu.continue
     m_Metadata:
       m_Items: []
   - m_Id: 77569775886336
@@ -95,6 +93,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32134690595921920
     m_Key: tip.photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688533319680
+    m_Key: list.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485504
+    m_Key: tool.spray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485505
+    m_Key: photo.odd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485506
+    m_Key: tool.memo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485507
+    m_Key: photo.archive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485508
+    m_Key: photo.remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485509
+    m_Key: ending.night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485510
+    m_Key: ending.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485511
+    m_Key: ending.dialogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485512
+    m_Key: tutorial.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485513
+    m_Key: tutorial.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485514
+    m_Key: tutorial.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485515
+    m_Key: tutorial.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485516
+    m_Key: tutorial.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485517
+    m_Key: tutorial.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485518
+    m_Key: tutorial.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485519
+    m_Key: tutorial.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485520
+    m_Key: tutorial.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485521
+    m_Key: tutorial.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485522
+    m_Key: tutorial.12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485523
+    m_Key: tutorial.13
     m_Metadata:
       m_Items: []
   m_Metadata:

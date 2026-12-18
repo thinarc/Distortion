@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8004163798556672
-    m_Localized: Are you sure you want to <color=#081661>quit</color> ?
+    m_Localized: Are you sure you want to <color=#081661>quit</color>?
     m_Metadata:
       m_Items: []
   - m_Id: 8004228961263616
@@ -194,40 +194,135 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28191333989474304
-    m_Localized: "     \u0420\u0435\u0441\u0442\u0430\u0432\u0440\u0438\u0440\u0443\u0439
-      \u0444\u043E\u0442\u043E\\n \u0438 \u0441\u043B\u0435\u0434\u0438 \u0437\u0430
-      \u0448\u043A\u0430\u043B\u043E\u0439 \u0442\u0440\u0435\u0432\u043E\u0433\u0438"
+    m_Localized: Restore photos and watch your anxiety meter
     m_Metadata:
       m_Items: []
   - m_Id: 28191357716652032
-    m_Localized: "\u041D\u0435 \u0437\u0430\u0431\u044B\u0432\u0430\u0439 \u043F\u043E\u043D\u0438\u0436\u0430\u0442\u044C
-      \u0448\u043A\u0430\u043B\u0443 \u0442\u0440\u0435\u0432\u043E\u0433\u0438,\\n
-      \u0447\u0442\u043E\u0431\u044B \u044D\u0444\u0444\u0435\u043A\u0442\u0438\u0432\u043D\u0435\u0435
-      \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"
+    m_Localized: Keep anxiety low to work more efficiently
     m_Metadata:
       m_Items: []
   - m_Id: 28191374611308544
-    m_Localized: "\u0420\u0430\u0431\u043E\u0442\u0430\u0442\u044C \u043C\u043E\u0436\u043D\u043E
-      \u0442\u043E\u043B\u044C\u043A\u043E\\n \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0439
-      \u0448\u0442\u043E\u0440\u043E\u0439"
+    m_Localized: You can only work with the curtain open
     m_Metadata:
       m_Items: []
   - m_Id: 28191389039714304
-    m_Localized: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438 \u043D\u043E\u0440\u043C\u0443
-      \u0440\u0430\u0431\u043E\u0442\u044B \u0434\u043E 6 \u0443\u0442\u0440\u0430
-      \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0438 \u0440\u0430\u0441\u0441\u0443\u0434\u043E\u043A
-      (\u043F\u043E \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0441\u0442\u0438)"
+    m_Localized: Meet your quota by 6 a.m. and stay sane (if you can)
     m_Metadata:
       m_Items: []
   - m_Id: 32134661562949632
-    m_Localized: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u043D\u0443\u0436\u043D\u0443\u044E
-      \u0441\u0442\u0440\u043E\u0447\u043A\u0443,\\n \u0447\u0442\u043E\u0431\u044B
-      \u0437\u0430\u0447\u0435\u0440\u043A\u043D\u0443\u0442\u044C"
+    m_Localized: Click the matching line to cross it off
     m_Metadata:
       m_Items: []
   - m_Id: 32134690595921920
-    m_Localized: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u0444\u043E\u0442\u043E,
-      \u0447\u0442\u043E\u0431\u044B \u043F\u0435\u0440\u0435\u0432\u0435\u0440\u043D\u0443\u0442\u044C"
+    m_Localized: Click the photo to flip it over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688533319680
+    m_Localized: Archive list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485504
+    m_Localized: Protective spray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485505
+    m_Localized: 'Bus
+
+      November 16, 2001'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485506
+    m_Localized: '1. Brush
+
+      2. Kneaded eraser
+
+      3. Protective coat
+
+      4.
+      Flip the photo
+
+      5. Check the date on the list
+
+      6. Archive the photo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485507
+    m_Localized: Archive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485508
+    m_Localized: Put away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485509
+    m_Localized: Night {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485510
+    m_Localized: Start over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485511
+    m_Localized: You missed the deadline again. We can't give you a second chance.
+      You're fired. Hand in your pass tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485512
+    m_Localized: Damn. I need to put together the Kurkin family photo archive by
+      morning. The editors are already complaining...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485513
+    m_Localized: The bulb has burned out. Of course. Perfect timing. All right, streetlight,
+      tonight you're saving my job.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485514
+    m_Localized: While I'm working, I need to <color=#081661>keep the window open</color>.
+      What awful circumstances.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485515
+    m_Localized: I should take breaks from work and <color=#081661>check the window</color>.
+      If I see anything strange, I'll <color=#081661>close the curtains</color> for
+      a couple of seconds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485516
+    m_Localized: Well, time to get to work! I need to finish by 6 a.m.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485517
+    m_Localized: <color=#081661>Brush</color> first, then the <color=#081661>kneaded
+      eraser</color> and a <color=#081661>protective coat</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485518
+    m_Localized: I'll flip the photo and <color=#081661>check the date</color> against
+      the list.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485519
+    m_Localized: I'll <color=#081661>cross off</color> the matching entry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485520
+    m_Localized: Date matches? <color=#081661>Archive</color> the photo. Otherwise,
+      put it in the <color=#081661>drawer</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485521
+    m_Localized: My room scares me. It looks like a coffin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485522
+    m_Localized: And I can't shake this feeling of dread... I really should take
+      breaks from work and <color=#081661>look out the window</color>. Just in case.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485523
+    m_Localized: Right, back to work! I need to finish my quota by 6 a.m. without
+      losing my mind in the dark. Easy enough...
     m_Metadata:
       m_Items: []
   references:

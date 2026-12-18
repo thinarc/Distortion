@@ -1,4 +1,3 @@
-using System.Globalization;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
 using TMPro;
@@ -28,6 +27,14 @@ namespace _Project.Develop.UI.Menus
                 
                 var locales = LocalizationSettings.AvailableLocales.Locales;
                 var selectorPrefab = transform.GetChild(0).gameObject;
+                var template = selectorPrefab.GetComponentInChildren<TextMeshProUGUI>();
+                var originalFont = template.font;
+                var originalSize = template.fontSize;
+                var grid = GetComponent<GridLayoutGroup>();
+                grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 2;
+                grid.childAlignment = TextAnchor.MiddleCenter;
+                grid.spacing = new Vector2(30, 30);
 
                 var initPrefab = false;
 
@@ -42,13 +49,28 @@ namespace _Project.Develop.UI.Menus
                     }
                     else selector = Instantiate(selectorPrefab, transform);
                     
-                    var culture = locale.Identifier.CultureInfo;
-                    var labelText = CultureInfo.GetCultureInfo(culture.TwoLetterISOLanguageName).NativeName;
-
-                    labelText = char.ToUpper(labelText[0]) + labelText[1..];
+                    var label = selector.GetComponentInChildren<TextMeshProUGUI>();
+                    label.font = originalFont;
+                    label.enableAutoSizing = false;
+                    label.fontSize = originalSize;
+                    GameText.Fit(label, locale.Identifier.Code);
+                    if (!label.enableAutoSizing) GameText.EnableFitting(label);
+                    var baselineOffset = locale.Identifier.Code switch
+                    {
+                        "en" => 2f,
+                        "ru-RU" => 4f,
+                        _ => 0f
+                    };
+                    label.margin = new Vector4(20, baselineOffset, 20, -baselineOffset);
+                    label.textWrappingMode = TextWrappingModes.NoWrap;
+                    label.text = locale.Identifier.Code switch
+                    {
+                        "ru-RU" => "Русский",
+                        "en" => "English",
+                        _ => locale.LocaleName
+                    };
                     
                     selector.GetComponent<Button>().onClick.AddListener(() => Select(locale));
-                    selector.GetComponentInChildren<TextMeshProUGUI>().text = labelText;
                 }
             }
             
@@ -59,6 +81,7 @@ namespace _Project.Develop.UI.Menus
             await UniTask.WaitUntil(() => _selected);
             _group.blocksRaycasts = false;
             _group.interactable = false;
+            await LocalizationSettings.StringDatabase.GetTableAsync("Table").Task;
         }
 
         private void Select(Locale locale)

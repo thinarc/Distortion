@@ -102,6 +102,7 @@ namespace _Project.Develop.Editing
 
         public void Init(UIStats stats)
         {
+            checklist.FitRows();
             checklistTip.Hide(immediate: true);
             photoTip.Hide(immediate: true);
             _allPhotos = correctRect.GetComponentsInChildren<EditingPhoto>(true);
@@ -133,8 +134,28 @@ namespace _Project.Develop.Editing
             dirt = dirtPrefabs;
         }
 
+        internal void PositionButtons(RectTransform photo)
+        {
+            var group = (RectTransform)_buttonsGroup.transform;
+            var center = group.parent.InverseTransformPoint(photo.TransformPoint(photo.rect.center));
+            // Keep the original vertical spacing above the handwritten date.
+            group.localPosition = new Vector3(center.x, center.y - 21f, group.localPosition.z);
+        }
+
         public void BindButtons(UnityAction acceptMethod, UnityAction rejectMethod)
         {
+            for (var i = 0; i < 2; i++)
+            {
+                var label = buttons[i].GetComponentInChildren<TMPro.TMP_Text>(true);
+                // The reject label was authored with the wider accept button's bounds.
+                var width = ((RectTransform)buttons[i].transform).rect.width;
+                label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+                UI.GameText.Fit(label);
+                label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+                if (!UI.GameText.UsesOriginalArt)
+                    label.margin = new Vector4(24, label.margin.y, 60, label.margin.w);
+                label.text = UI.GameText.Get(i == 0 ? "photo.archive" : "photo.remove");
+            }
             buttons[0].onClick.AddListener(acceptMethod);
             buttons[1].onClick.AddListener(rejectMethod);
         }

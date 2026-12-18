@@ -29,11 +29,26 @@ namespace _Project.Develop.Editing.Photo
         public int Number => number;
 
         private Image _image;
+        private TMPro.TMP_Text _caption;
         private Sprite _initialFront;
         private Sprite _initialNormal;
         private Vector3 _initialPosition;
         private Vector3 _initialScale;
         private Quaternion _initialRotation;
+
+        public void ShowBack()
+        {
+            Image.sprite = BackdropPhoto;
+            _caption ??= ArchiveLabels.Photo(this);
+            if (_caption == null) return;
+            _caption.gameObject.SetActive(true);
+            _caption.alpha = Image.color.a;
+        }
+
+        private void LateUpdate()
+        {
+            if (_caption != null && _caption.gameObject.activeSelf) _caption.alpha = Image.color.a;
+        }
 
         public void CaptureInitialState()
         {
@@ -54,13 +69,19 @@ namespace _Project.Develop.Editing.Photo
             var color = Image.color;
             color.a = 0f;
             Image.color = color;
+            RestoreWrapper();
+            gameObject.SetActive(false);
+        }
+
+        internal void RestoreWrapper()
+        {
+            if (_caption != null) _caption.gameObject.SetActive(false);
             var effects = GetComponentInParent<_Project.Develop.UI.UIEffects>(true);
             effects.transform.localPosition = _initialPosition;
             effects.transform.localScale = _initialScale;
             effects.transform.localRotation = _initialRotation;
             effects.SetEffect(_Project.Develop.UI.UIEffectType.HoverMove, false);
             effects.enabled = false;
-            gameObject.SetActive(false);
         }
 
         public Image Image

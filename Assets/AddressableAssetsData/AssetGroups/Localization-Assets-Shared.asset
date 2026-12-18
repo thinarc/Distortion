@@ -15,15 +15,327 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 85d79d15233cdb049a5a523fa5082db6
   m_SerializeEntries:
+  - m_GUID: 0e53bca3f518d464b82fb6e8aca45afd
+    m_Address: photo8_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1909183e0344a744da3211d1b349d21f
     m_Address: Assets/_Project/Develop/Localization/Asset Table Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1eb1cbd2efd1e6f43946bc5be8efe7ac
+    m_Address: spray-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38c85f97ec0efb94aba145bb71c82f76
+    m_Address: photo2_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4029ac843875d7f43b1208ed9f40623f
+    m_Address: photo15_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 460382d4993f5f046a63d8704d82dc84
+    m_Address: photo4_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 477fd988aafb8ac458e6f93cd3b5aab3
+    m_Address: photo3_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 522da1fb1a6c9f544b575cc3628d71de
+    m_Address: photo19_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 539835f17beb10b4082ee5b58fc39239
+    m_Address: photo5_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 59bc991dedcae8142bd84ef197a474d4
+    m_Address: photo7_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b705686fe9ea03459f95ff5fbc5b415
+    m_Address: photo16_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64662caa62d9cc348af93408d13dea02
+    m_Address: photo10_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a06bcf165fdcc046a84f7d9d583c7bc
+    m_Address: photoOdd_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70ff84955f602b244be625a0ab6a36f5
+    m_Address: photo11_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 726f09d1f529ead43b877854da13167c
+    m_Address: photo17_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 740da5255734d444bbbd910f6edc89ad
+    m_Address: photo13_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 825e55cb18801de4eacb19aa7aad9a4b
+    m_Address: photo9_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8e16152caea97b3439c66f1db997e20e
     m_Address: Assets/_Project/Develop/Localization/Table Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a58aad6a40a37bb4480bc8a809ca2fce
+    m_Address: photo14_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a73d236f6ed41224fb12bae14039aaac
+    m_Address: photo1_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa7b23bf3de79434dae43390e5efd1e8
+    m_Address: memo-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad7afd4af9759f148ae6101643df5021
+    m_Address: photo6_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b932ef487d8a14b408d1a11b36305542
+    m_Address: photo12_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca1ff3417be4cd84a81ba080a2512f62
+    m_Address: photo18_0-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: caa3e5b8a3eb4904d99200e791809f5e
+    m_Address: header-en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5ff1be29d8d2b14eab0917fb43f6260
+    m_Address: list-eng
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Locale-en
+    - Locale-es
+    - Locale-fr
+    - Locale-ja
+    - Locale-pt-BR
+    - Locale-uk
+    - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: b9429c3563aee1245a66d867ca5a23a1, type: 2}

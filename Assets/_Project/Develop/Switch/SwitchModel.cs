@@ -12,6 +12,7 @@ namespace _Project.Develop.Switch
         private readonly SwitchView _view;
         
         public BaseLocation CurrentLocation => _currentLocation;
+        public bool Resetting => _view.Resetting;
 
         public SwitchModel(SwitchView view)
         {

@@ -1,0 +1,239 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Table_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 8e16152caea97b3439c66f1db997e20e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46979688533319680
+    m_Localized: Archivliste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485504
+    m_Localized: 'Schutz-
+
+      spray'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485505
+    m_Localized: 'Bus
+
+      16.11.2001'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485506
+    m_Localized: "1. B\xFCrste\n2. Knetradierer\n3. Schutzspray\n4. Foto umdrehen\n5.
+      Datum mit Liste\nabgleichen\n6. Foto archivieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42900032315392
+    m_Localized: Spiel starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42938116595712
+    m_Localized: Mitwirkende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42987156398080
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49791768715264
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50668663463936
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77569775886336
+    m_Localized: Fotos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542829013688320
+    m_Localized: Leertaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004163798556672
+    m_Localized: "M\xF6chtest du das Spiel wirklich <color=#081661>beenden</color>?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004228961263616
+    m_Localized: Ja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8004249953755136
+    m_Localized: Nein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485507
+    m_Localized: Ins Archiv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485508
+    m_Localized: Foto weglegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485509
+    m_Localized: Nacht {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485510
+    m_Localized: Neu starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485511
+    m_Localized: "Sie haben den Termin wieder verpasst. Wir k\xF6nnen Ihnen keine
+      zweite Chance geben. Sie sind entlassen. Geben Sie morgen Ihren Ausweis ab."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191333989474304
+    m_Localized: Restauriere Fotos und behalte die Angstanzeige im Auge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191357716652032
+    m_Localized: Senke deine Angst, um effizienter zu arbeiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191374611308544
+    m_Localized: Du kannst nur bei offenem Vorhang arbeiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28191389039714304
+    m_Localized: "Erf\xFClle dein Soll bis 6 Uhr morgens und bleib bei Verstand (wenn
+      m\xF6glich)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32134661562949632
+    m_Localized: Klicke auf die passende Zeile, um sie durchzustreichen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32134690595921920
+    m_Localized: Klicke auf das Foto, um es umzudrehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6606903277772800
+    m_Localized: "...\nZzz...\nNur noch kurz...\nGenug f\xFCr heute...\nKurz hinlegen...\nEin
+      bisschen schlafen...\nMir fallen die Augen zu...\nDas kl\xE4re ich sp\xE4ter...\nNicht
+      lange...\nBis morgen...\nF\xFCnf Minuten...\nSchon sp\xE4t..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6607070307540992
+    m_Localized: '...
+
+      Fenster auf...
+
+      So stickig hier...
+
+      Schon
+      besser...
+
+      Noch etwas...
+
+      Kurz stehen bleiben...
+
+      Ruhig...
+
+      Eine
+      Minute...
+
+      Ich brauche Luft...
+
+      Fenster offen lassen...
+
+      Es
+      geht wieder...
+
+      Einfach stehen bleiben...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6607126242779136
+    m_Localized: "...\nTabletten...\nNoch eine...\nDas m\xFCsste wirken...\nKurz
+      warten...\nJetzt nicht...\nSp\xE4ter...\nNa gut...\nEine reicht...\nMal sehen...\nHalb
+      so wild...\nNoch ein bisschen..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24384332217966592
+    m_Localized: "1. Hochzeit, 20.04.2004\n2. Kater, 10.08.2004\n3. Berge, 04.09.2001\n4.
+      Kiosk, 05.06.2002\n5. Absolventin, 25.05.2001\n6. Wald, 07.05.2002\n7. Festessen,
+      08.05.2005\n8. Hund, 09.08.2001\n9. T\xE4nzer, 14.01.2004\n10. Bus, 18.06.2002\n11.
+      Garage, 17.01.2003\n12. Freunde, 20.07.2003\n13. Silvester, 31.12.2003\n14.
+      Strand, 14.07.2005\n15. Lagerfeuer, 06.06.2002\n16. Limo, 16.08.2001\n17. Fernsehsendung,
+      30.03.2004\n18. Kleinbus, 02.09.2003\n19. Kinder, 11.07.2001"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485512
+    m_Localized: "Verdammt. Bis morgen fr\xFCh muss ich unbedingt das Fotoarchiv
+      der Familie Kurkin zusammenstellen. Die Redaktion meckert schon..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485513
+    m_Localized: "Die Gl\xFChbirne ist durchgebrannt. Na klar. Ausgerechnet jetzt.
+      Also gut, Stra\xDFenlaterne, heute rettest du meinen Job."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485514
+    m_Localized: "Beim Arbeiten muss ich <color=#081661>das Fenster offen lassen</color>.
+      Was f\xFCr miese Bedingungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485515
+    m_Localized: "Ich sollte die Arbeit ab und zu unterbrechen und <color=#081661>am
+      Fenster nachsehen</color>. Wenn mir etwas seltsam vorkommt, <color=#081661>ziehe
+      ich den Vorhang zu</color>. Nur f\xFCr ein paar Sekunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485516
+    m_Localized: "Na dann, an die Arbeit! Bis sechs Uhr fr\xFCh muss ich fertig sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485517
+    m_Localized: "Erst die <color=#081661>B\xFCrste</color>, dann der <color=#081661>Knetradierer</color>
+      und zum Schluss die <color=#081661>Schutzschicht</color>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485518
+    m_Localized: Ich drehe das Foto um und <color=#081661>vergleiche das Datum</color>
+      mit der Liste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485519
+    m_Localized: Ich werde die passende Zeile auf der Liste <color=#081661>durchstreichen</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485520
+    m_Localized: Stimmt das Datum? Dann ab ins <color=#081661>Archiv</color> mit
+      dem Foto. Sonst in die <color=#081661>Schublade</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485521
+    m_Localized: Mein Zimmer macht mir Angst. Es sieht aus wie ein Sarg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485522
+    m_Localized: "Und ich werde dieses ungute Gef\xFChl einfach nicht los... Ich
+      sollte wirklich ab und zu die Arbeit unterbrechen und <color=#081661>aus dem
+      Fenster schauen</color>. Man wei\xDF ja nie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46979688558485523
+    m_Localized: "Na dann, an die Arbeit! Bis sechs Uhr fr\xFCh mein Soll erf\xFCllen
+      und im Dunkeln nicht den Verstand verlieren. Ein Klacks..."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

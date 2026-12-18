@@ -6,6 +6,15 @@ namespace _Project.Develop.UI.Menus
     {
         private const string EnabledKey = "tutorial.enabled";
         private const string CompletedKey = "tutorial.good-ending-completed";
+        private const string DialogueCompletedKey = "tutorial.dialogue-completed";
+
+        public static bool DialogueCompleted => PlayerPrefs.GetInt(DialogueCompletedKey, 0) != 0;
+
+        public static void CompleteDialogue()
+        {
+            PlayerPrefs.SetInt(DialogueCompletedKey, 1);
+            PlayerPrefs.Save();
+        }
 
         public static bool Enabled
         {
