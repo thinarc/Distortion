@@ -120,7 +120,11 @@ namespace _Project.Develop.Anomaly
                 var revision = _revision;
                 await G.Get<DarknessEffect>().ApplyEffect();
                 if (revision != _revision) return;
-                target.GetComponentInParent<BaseLocation>().RemoveAnomaly(this);
+                // Editing dequeues command photos before the player makes a decision.
+                if (applyType == ApplyType.Command)
+                    DeactivateSource().Forget();
+                else
+                    target.GetComponentInParent<BaseLocation>().RemoveAnomaly(this);
             }
             
             if (lifetime == 0f || !_applied) return;

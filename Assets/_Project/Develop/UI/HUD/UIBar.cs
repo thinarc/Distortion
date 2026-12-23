@@ -27,6 +27,7 @@ namespace _Project.Develop.UI.HUD
         private Vector2 _pillsGroupDefaultPos;
 
         private List<Image> _pillsImages;
+        public const string PillsKey = "remaining-pills";
         private int _availablePills;
         
         private Tween _pillsGroupTween;
@@ -54,7 +55,7 @@ namespace _Project.Develop.UI.HUD
             _pillsGroupDefaultPos = pillsGroup.GetComponent<RectTransform>().anchoredPosition;
 
             _pillsImages = pillsGroup.GetComponentsInChildren<Image>().ToList();
-            _availablePills = _pillsImages.Count;
+            SetPills(PlayerPrefs.GetInt(PillsKey, _pillsImages.Count));
 
             SetValue(0f);
             
@@ -88,21 +89,26 @@ namespace _Project.Develop.UI.HUD
 
         private void ApplyPill()
         {
-            var pill = _pillsImages.FindLast(p => Mathf.Approximately(p.color.a, 1f));
+            var pill = _pillsImages[_availablePills - 1];
             Tween.Alpha(pill, endValue: 0f, duration: 0.2f);
             _availablePills--;
+            PlayerPrefs.SetInt(PillsKey, _availablePills);
+            PlayerPrefs.Save();
 
             G.Get<RestDialog>().ApplyRest(3f, RestDialog.RestType.Chemical).Forget();
         }
         
-        private void ResetPills()
+        private void ResetPills() => SetPills(_pillsImages.Count);
+
+        private void SetPills(int count)
         {
-            _availablePills = _pillsImages.Count;
-            foreach (var pill in _pillsImages)
+            _availablePills = Mathf.Clamp(count, 0, _pillsImages.Count);
+            for (var i = 0; i < _pillsImages.Count; i++)
             {
+                var pill = _pillsImages[i];
                 Tween.StopAll(pill);
                 var color = pill.color;
-                color.a = 1f;
+                color.a = i < _availablePills ? 1f : 0f;
                 pill.color = color;
             }
         }

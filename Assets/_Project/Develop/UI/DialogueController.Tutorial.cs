@@ -180,7 +180,7 @@ namespace _Project.Develop.UI
             }
         }
 
-        private void QueueEditingDialogue(int phase, params int[] numbers)
+        private void QueueEditingDialogue(int phase, int line, bool hasTip = false)
         {
             if (!_tutorialDialogueEnabled || phase <= _editingDialoguePhase) return;
             _editingDialoguePhase = phase;
@@ -188,12 +188,13 @@ namespace _Project.Develop.UI
             _tutorialCues.RemoveAll(cue => cue.Location == "Editing");
             if (_activeTutorialLocation == "Editing" && IsActive) Close();
             _activeTutorialLocation = null;
-            QueueTutorialCue("Editing", numbers);
+            if (!hasTip || !TutorialSettings.ShouldShow)
+                QueueTutorialCue("Editing", line);
         }
 
-        private void OnPhotoCleaned() => QueueEditingDialogue(1, 7);
+        private void OnPhotoCleaned() => QueueEditingDialogue(1, 7, hasTip: true);
         private void OnPhotoFlipped() => QueueEditingDialogue(2, 9);
-        public void ShowChecklistDialogue() => QueueEditingDialogue(3, 8);
+        public void ShowChecklistDialogue() => QueueEditingDialogue(3, 8, hasTip: true);
 
         private void OnPhotoCompleted()
         {

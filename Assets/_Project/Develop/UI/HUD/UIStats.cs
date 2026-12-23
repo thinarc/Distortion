@@ -16,10 +16,10 @@ namespace _Project.Develop.UI.HUD
 
         private static readonly (int Photos, float Anxiety)[] Nights =
         {
-            (3, 0.30f),
-            (4, 0.40f),
-            (5, 0.50f),
-            (7, 0.60f)
+            (3, 0.50f),
+            (4, 0.56f),
+            (5, 0.615f),
+            (7, 0.68f)
         };
 
         private int _night;
@@ -151,6 +151,7 @@ namespace _Project.Develop.UI.HUD
             PlayerPrefs.DeleteKey("completed-nights");
             PlayerPrefs.DeleteKey("started-game");
             PlayerPrefs.DeleteKey("archived-photos");
+            PlayerPrefs.DeleteKey(UIBar.PillsKey);
             PlayerPrefs.Save();
             OnSceneReset();
         }

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    body { margin: 0; color: white; background: #04141d; }
+    canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+    #loading {
+      position: fixed; inset: 0; display: grid; place-content: center;
+      background: #04141d;
+    }
+    #bar {
+      width: min(60vw, 360px); aspect-ratio: 472 / 69;
+      background: url("TemplateData/barBack_1.png") center / contain no-repeat;
+    }
+    #fill {
+      height: 100%; clip-path: inset(0 100% 0 0);
+      background: url("TemplateData/barFill.png") center / contain no-repeat;
+    }
+    button {
+      position: fixed; right: 12px; bottom: 12px; width: 44px; height: 44px;
+      background: transparent url("TemplateData/fullscreen-button-out.png") center no-repeat;
+      border: 0; cursor: pointer; z-index: 1;
+    }
+    :fullscreen button {
+      background-image: url("TemplateData/fullscreen-button-in.png");
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1"></canvas>
+  <div id="loading">
+    <div id="bar"><div id="fill"></div></div>
+  </div>
+  <button id="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen"></button>
+  <script defer src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const fill = document.getElementById("fill");
+    const fullscreen = document.getElementById("fullscreen");
+    fullscreen.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch (error) {
+        console.warn("Fullscreen unavailable", error);
+      }
+      canvas.focus();
+    };
+
+    async function startGame() {
+      await createUnityInstance(canvas, {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+      }, progress => {
+        fill.style.clipPath = "inset(0 " + (100 - progress * 100) + "% 0 0)";
+      });
+      document.getElementById("loading").remove();
+      canvas.focus();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => startGame().catch(error => {
+      console.error(error);
+      document.getElementById("loading").textContent = "Loading failed. Reload to retry.";
+    }));
+  </script>
+</body>
+</html>

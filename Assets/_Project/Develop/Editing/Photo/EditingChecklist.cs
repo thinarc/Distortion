@@ -26,6 +26,8 @@ namespace _Project.Develop.Editing.Photo
         [SerializeField] private Sprite closedHand;
 
         private const string FlipLearnedKey = "checklist.flip-learned";
+        public static void ResetFlipProgress() => PlayerPrefs.DeleteKey(FlipLearnedKey);
+
         private Tween _swipeTween;
         private CanvasGroup _swipeHint;
 
@@ -49,6 +51,8 @@ namespace _Project.Develop.Editing.Photo
         
         private Vector2 _pointerStartPosition;
         private bool _isRotating;
+        private bool _crossing;
+        private int PageOffset => _rotated ? 10 : 0;
         
         private bool _rotated;
         private int _revision;
@@ -58,6 +62,7 @@ namespace _Project.Develop.Editing.Photo
             HideSwipeHint();
             _revision++;
             _numberToCrossOut = -1;
+            _crossing = false;
             _isRotating = false;
             if (_effects != null) _effects.SetEffect(UIEffectType.PressScale, false);
             if (_toolTrigger != null) _toolTrigger.Disable();
@@ -83,13 +88,19 @@ namespace _Project.Develop.Editing.Photo
             }
             // An inactive checklist may be reset before Start initializes its visuals.
             if (_image == null) return;
-            _image.sprite = _rotated ? rotatedList : _baseList;
-            if (Title != null) Title.SetActive(!_rotated);
             transform.localRotation = Quaternion.identity;
             transform.localScale = Vector3.one;
+            RefreshPage();
+        }
+
+        private void RefreshPage()
+        {
+            if (_image == null) return;
+            _image.sprite = _rotated ? rotatedList : _baseList;
+            if (Title != null) Title.SetActive(!_rotated);
             for (var i = 0; i < 10; i++)
             {
-                var index = i + (_rotated ? 10 : 0);
+                var index = i + PageOffset;
                 _strikes[i].fillAmount = index < _strikesContained.Length ? _strikesContained[index] : 0f;
                 if (_splitTexts != null) _strings[i].text = index < _splitTexts.Length ? _splitTexts[index] : "";
             }
@@ -133,37 +144,19 @@ namespace _Project.Develop.Editing.Photo
         
         private async UniTaskVoid CrossOutAsync()
         {
-            var rowIndex = _numberToCrossOut - (_rotated ? 10 : 0);
-            if (_isRotating || rowIndex < 0 || rowIndex >= _strings.Length ||
-                !_strings[rowIndex].raycastTarget) return;
+            var index = _numberToCrossOut;
+            var rowIndex = index - PageOffset;
+            if (_isRotating || _crossing || rowIndex < 0 || rowIndex >= 10 ||
+                index >= _strikesContained.Length || index >= _splitTexts.Length || !_strings[rowIndex].raycastTarget ||
+                _strings[rowIndex].text != _splitTexts[index]) return;
 
+            _crossing = true;
+            RefreshTargets();
             var revision = _revision;
             G.Get<SoundController>().ActionHandle.PlayCross();
             _effects.SetEffect(UIEffectType.PressScale, true);
-            
-            if (_numberToCrossOut < 10 && !_rotated)
-            {
-                _stringsEffects[_numberToCrossOut].enabled = false;
-                _stringsTriggers[_numberToCrossOut].enabled = false;
-                _strings[_numberToCrossOut].raycastTarget = false;
-            }
-            else if (_numberToCrossOut >= 10 && _rotated)
-            {
-                _stringsEffects[_numberToCrossOut - 10].enabled = false;
-                _stringsTriggers[_numberToCrossOut - 10].enabled = false;
-                _strings[_numberToCrossOut - 10].raycastTarget = false;
-            }
-            
             _effects.OnPointerDown(null);
-
-            
-            Image strike;
-            
-            if (_numberToCrossOut < 10 && !_rotated)
-                strike = _strikes[_numberToCrossOut];
-            else if (_numberToCrossOut >= 10 && _rotated)
-                strike = _strikes[_numberToCrossOut - 10];
-            else throw new IndexOutOfRangeException();
+            var strike = _strikes[rowIndex];
             
             var t = 0f;
 
@@ -179,7 +172,8 @@ namespace _Project.Develop.Editing.Photo
                 if (revision != _revision) return;
             }
 
-            _strikesContained[_numberToCrossOut] = strike.fillAmount;
+            _strikesContained[index] = strike.fillAmount;
+            _crossing = false;
             _numberToCrossOut = -1;
             
             _effects.OnPointerUp(null);
@@ -214,18 +208,30 @@ namespace _Project.Develop.Editing.Photo
             _stringsEffects ??= _strings.Select(e => e.GetComponent<UIEffects>()).ToArray();
             _stringsTriggers ??= _strings.Select(t => t.GetComponent<EventTrigger>()).ToArray();
             
-            // Inactive overlapping rows must not intercept the active row's pointer events.
+            // The text rectangles are taller than the spacing between rows.
+            var spacing = Mathf.Abs(_strings[1].rectTransform.anchoredPosition.y -
+                                    _strings[0].rectTransform.anchoredPosition.y);
             foreach (var row in _strings)
             {
-                row.raycastTarget = false;
-                row.raycastPadding = new Vector4(-rowHitPadding.x, -rowHitPadding.y,
-                    -rowHitPadding.x, -rowHitPadding.y);
+                var inset = Mathf.Max(-rowHitPadding.y, (row.rectTransform.rect.height - spacing) / 2f);
+                row.raycastPadding = new Vector4(-rowHitPadding.x, inset, -rowHitPadding.x, inset);
             }
 
             _splitTexts = text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-            
-            for (var i = 0; i < 10; i++)
-                _strings[i].text = _splitTexts[i];
+            RefreshPage();
+            RefreshTargets();
+        }
+
+        private void RefreshTargets()
+        {
+            for (var i = 0; i < _strings.Length; i++)
+            {
+                var active = !_isRotating && !_crossing && PageOffset + i == _numberToCrossOut &&
+                             _numberToCrossOut < _strikesContained.Length && _numberToCrossOut < _splitTexts.Length;
+                _stringsEffects[i].enabled = active;
+                _stringsTriggers[i].enabled = active;
+                _strings[i].raycastTarget = active;
+            }
         }
         
         public void OnBeginDrag(PointerEventData eventData)
@@ -248,20 +254,9 @@ namespace _Project.Develop.Editing.Photo
         private async UniTaskVoid RotateChecklistAsync()
         {
             var revision = _revision;
-            if (_numberToCrossOut is < 10 and > -1 && !_rotated)
-            {
-                _stringsEffects[_numberToCrossOut].enabled = false;
-                _stringsTriggers[_numberToCrossOut].enabled = false;
-                _strings[_numberToCrossOut].raycastTarget = false;
-            }
-            else if (_numberToCrossOut >= 10 && _rotated)
-            {
-                _stringsEffects[_numberToCrossOut - 10].enabled = false;
-                _stringsTriggers[_numberToCrossOut - 10].enabled = false;
-                _strings[_numberToCrossOut - 10].raycastTarget = false;
-            }
-            
+            if (_crossing) return;
             _isRotating = true;
+            RefreshTargets();
             var teachingFlip = _swipeTween.isAlive;
             HideSwipeHint();
             G.Get<SoundController>().ActionHandle.PlayPhoto();
@@ -271,50 +266,14 @@ namespace _Project.Develop.Editing.Photo
             await Tween.LocalRotation(transform, midEuler, duration: 0.25f, ease: Ease.InQuad);
             if (revision != _revision) return;
 
-            if (Title != null) Title.SetActive(!_rotated);
-            if (_rotated)
-            {
-                _image.sprite = rotatedList;
-                
-                for (var i = 0; i < 9; i++)
-                    _strings[i].text = _splitTexts[i + 10];
-
-                _strings[^1].text = "";
-                
-                for (var i = 0; i < 9; i++)
-                    _strikes[i].fillAmount = _strikesContained[i + 10];
-                
-                _strikes[^1].fillAmount = 0;
-            }
-            else
-            {
-                _image.sprite = _baseList;
-                
-                for (var i = 0; i < 10; i++)
-                    _strings[i].text = _splitTexts[i];
-
-                for (var i = 0; i < 10; i++)
-                    _strikes[i].fillAmount = _strikesContained[i];
-            }
+            RefreshPage();
             
             var targetEuler = new Vector3(transform.localEulerAngles.x, 0f, transform.localEulerAngles.z);
             await Tween.LocalRotation(transform, targetEuler, duration: 0.25f, ease: Ease.OutQuad);
             if (revision != _revision) return;
             
-            if (_numberToCrossOut is < 10 and > -1 && !_rotated)
-            {
-                _stringsEffects[_numberToCrossOut].enabled = true;
-                _stringsTriggers[_numberToCrossOut].enabled = true;
-                _strings[_numberToCrossOut].raycastTarget = true;
-            }
-            else if (_numberToCrossOut >= 10 && _rotated)
-            {
-                _stringsEffects[_numberToCrossOut - 10].enabled = true;
-                _stringsTriggers[_numberToCrossOut - 10].enabled = true;
-                _strings[_numberToCrossOut - 10].raycastTarget = true;
-            }
-            
             _isRotating = false;
+            RefreshTargets();
             if (teachingFlip)
             {
                 PlayerPrefs.SetInt(FlipLearnedKey, 1);
@@ -401,18 +360,7 @@ namespace _Project.Develop.Editing.Photo
             _numberToCrossOut = numberToCrossOut;
             if ((_numberToCrossOut >= 10) != _rotated) ShowSwipeHint();
 
-            if (_numberToCrossOut < 10 && !_rotated)
-            {
-                _stringsEffects[_numberToCrossOut].enabled = true;
-                _stringsTriggers[_numberToCrossOut].enabled = true;
-                _strings[_numberToCrossOut].raycastTarget = true;
-            }
-            else if (_numberToCrossOut >= 10 && _rotated)
-            {
-                _stringsEffects[_numberToCrossOut - 10].enabled = true;
-                _stringsTriggers[_numberToCrossOut - 10].enabled = true;
-                _strings[_numberToCrossOut - 10].raycastTarget = true;
-            }
+            RefreshTargets();
             
             SimulateHover().Forget();
         }

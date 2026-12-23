@@ -1,3 +1,4 @@
+using _Project.Develop.Editing.Photo;
 using UnityEngine;
 
 namespace _Project.Develop.UI.Menus
@@ -9,6 +10,14 @@ namespace _Project.Develop.UI.Menus
         private const string DialogueCompletedKey = "tutorial.dialogue-completed";
 
         public static bool DialogueCompleted => PlayerPrefs.GetInt(DialogueCompletedKey, 0) != 0;
+
+        public static void ClearSavedProgress()
+        {
+            PlayerPrefs.DeleteKey(EnabledKey);
+            PlayerPrefs.DeleteKey(CompletedKey);
+            PlayerPrefs.DeleteKey(DialogueCompletedKey);
+            EditingChecklist.ResetFlipProgress();
+        }
 
         public static void CompleteDialogue()
         {

@@ -38,6 +38,7 @@ namespace _Project.Develop.UI
             _spaceText = GetComponentInChildren<TextMeshProUGUI>(true);
             _group = GetComponent<CanvasGroup>();
             _originalSpaceText = _spaceText.text;
+            HideOverlay();
             G.Get<EventBus>().PreSceneReset += OnReset;
             
             _brightness = _effect.material.GetFloat(Brightness);
@@ -50,6 +51,8 @@ namespace _Project.Develop.UI
         public async UniTask ApplyEffect()
         {
             var revision = _revision;
+            Tween.StopAll(_group);
+            _effect.enabled = true;
             canvas.worldCamera = _screenCam;
             _screenCam.gameObject.SetActive(true);
 
@@ -117,6 +120,7 @@ namespace _Project.Develop.UI
             G.Get<InputController>().Player.Player.Space.performed -= AddStep;
             if (revision != _revision) return;
             await Tween.Alpha(_spaceText, endValue: 0f, duration: 0.3f, ease: Ease.InQuad);
+            if (revision != _revision) return;
             RemoveEffect();
             
             G.Get<InputController>().Player.Player.Space.performed -= AddStep;
@@ -157,11 +161,17 @@ namespace _Project.Develop.UI
             Tween.StopAll(_group);
             canvas.worldCamera = _baseCam;
             _screenCam.gameObject.SetActive(false);
+            HideOverlay();
+            _spaceText.text = _originalSpaceText;
+            _spaceText.transform.localScale = Vector3.one;
+        }
+
+        private void HideOverlay()
+        {
+            _effect.enabled = false;
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
             _spaceText.gameObject.SetActive(false);
-            _spaceText.text = _originalSpaceText;
-            _spaceText.transform.localScale = Vector3.one;
         }
 
         private void RemoveEffect()
@@ -169,7 +179,7 @@ namespace _Project.Develop.UI
             canvas.worldCamera = _baseCam;
             _screenCam.gameObject.SetActive(false);
             
-            Tween.Alpha(_group, endValue: 0f, duration: 0.3f, ease: Ease.InQuad).OnComplete(() => _spaceText.gameObject.SetActive(false));
+            Tween.Alpha(_group, endValue: 0f, duration: 0.3f, ease: Ease.InQuad).OnComplete(HideOverlay);
             _group.blocksRaycasts = false;
             
             G.Get<EventBus>().EffectRemove?.Invoke();

@@ -74,7 +74,7 @@ namespace _Project.Develop.Editing.States
             await UniTask.WaitUntil(() => revision != controller.Revision || photo.gameObject.activeInHierarchy, cancellationToken: _disposeCts.Token);
             if (revision != controller.Revision) return;
             
-            _effects ??= photo.GetComponentInParent<UIEffects>();
+            _effects = photo.GetComponentInParent<UIEffects>();
             
             _effects.SetEffect(UIEffectType.HoverScale, true);
             _effects.enabled = false;
@@ -82,25 +82,20 @@ namespace _Project.Develop.Editing.States
             _ = Tween.Alpha(photo.Image, endValue: 1f, duration: ShowPhotoTime);
             var wait = Tween.Alpha(_spotsGroup, endValue: 1f, duration: ShowPhotoTime);
 
-            if (photo.NormalFront != null)
+            if (photo.Ano != null && photo.NormalFront != null)
             {
-                var replacedPhoto = _editView.CorrectPhotos.Find(p => p.Number == photo.Number);
-                _editView.CorrectPhotos.Remove(replacedPhoto);
-
-                if (replacedPhoto != null)
+                var original = _editView.CorrectPhotos.Find(p => p.Number == photo.Number);
+                if (original != null)
                 {
                     await wait;
                     if (revision != controller.Revision) return;
-                    
                     photo.Ano.PlaySound(look: true);
                     await photo.Ano.ActivateSourceTask();
                     if (revision != controller.Revision) return;
-                    
                     photo.Ano.StopSound(look: true);
 
+                    _editView.CorrectPhotos.Remove(original);
                     photo.Image.sprite = photo.NormalFront;
-                    photo.NormalFront = null;
-
                     photo.Ano = null;
                 }
             }

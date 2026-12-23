@@ -88,7 +88,7 @@ namespace _Project.Develop.Editing
                 _correctPhotos.AddRange(_allPhotos);
             }
             else if (_currentPhoto != null && _currentPhoto.Ano == null && !_correctPhotos.Contains(_currentPhoto))
-                _correctPhotos.Add(_currentPhoto);
+                ReturnPhoto(_currentPhoto);
 
             foreach (var photo in GetComponentsInChildren<EditingPhoto>(true)) photo.ResetPhoto();
             _currentPhoto = null;
@@ -167,6 +167,7 @@ namespace _Project.Develop.Editing
                 var ano = _anoPhotos[Random.Range(0, _anoPhotos.Count)];
                 _discardLocation.RemoveAnomaly(ano);
                 photo = ano.target.GetComponent<EditingPhoto>();
+                photo.ResetPhoto();
                 photo.Ano = ano;
             }
             else
@@ -188,7 +189,10 @@ namespace _Project.Develop.Editing
 
         public void ReturnPhoto(EditingPhoto photo)
         {
-            photo.Image.sprite = photo.FrontPhoto;
+            // A converted anomaly must never enter the ordinary deck.
+            if (photo.NormalFront != null)
+                photo = System.Array.Find(_allPhotos, p => p.Number == photo.Number);
+            photo.ResetPhoto();
             _correctPhotos.Add(photo);
         }
     }

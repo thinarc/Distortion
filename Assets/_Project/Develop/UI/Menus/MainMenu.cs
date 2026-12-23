@@ -1,5 +1,6 @@
 using _Project.Develop.Input;
 using _Project.Develop.Sound;
+using _Project.Develop.UI.HUD;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
 using Sirenix.Utilities;
@@ -77,6 +78,18 @@ namespace _Project.Develop.UI.Menus
 
         private void Update()
         {
+            if (Keyboard.current?.yKey.wasPressedThisFrame == true)
+            {
+                ClearSaves();
+                TutorialSettings.ClearSavedProgress();
+                PlayerPrefs.Save();
+                if (!_started && !_isPause)
+                {
+                    continueButton.gameObject.SetActive(false);
+                    startButton.gameObject.SetActive(true);
+                }
+            }
+
             var input = G.Get<InputController>();
             
             if (_opened && !_credits && input.Player.Player.Navigate.ReadValue<Vector2>().x < 0) volumeSlider.value -= Time.unscaledDeltaTime * 0.8f;
@@ -176,6 +189,8 @@ namespace _Project.Develop.UI.Menus
         {
             PlayerPrefs.DeleteKey("started-game");
             PlayerPrefs.DeleteKey("completed-nights");
+            PlayerPrefs.DeleteKey("archived-photos");
+            PlayerPrefs.DeleteKey(UIBar.PillsKey);
         }
 
         public void CloseMenu()
